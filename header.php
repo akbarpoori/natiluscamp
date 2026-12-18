@@ -39,6 +39,7 @@
             <button class="nc-menu-toggle" type="button" aria-expanded="false" aria-controls="nc-mobile-panel" aria-label="<?php esc_attr_e('باز کردن منو', 'natiluscamp'); ?>"><span></span><span></span><span></span></button>
         </div>
     </div>
+    <?php if (get_theme_mod('nc_show_categorybar', true)) : ?>
     <nav class="nc-categorybar" aria-label="<?php esc_attr_e('دسته‌بندی مجله', 'natiluscamp'); ?>">
         <div class="nc-container">
             <?php if (has_nav_menu('top')) : ?>
@@ -48,6 +49,7 @@
             <?php endif; ?>
         </div>
     </nav>
+    <?php endif; ?>
     <div id="nc-header-search" class="nc-header-search" hidden>
         <div class="nc-container nc-search-inner">
             <?php get_search_form(); ?>

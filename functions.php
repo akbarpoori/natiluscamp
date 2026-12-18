@@ -7,7 +7,7 @@
 
 defined('ABSPATH') || exit;
 
-define('NC_VERSION', '0.3.0');
+define('NC_VERSION', '0.4.0');
 define('NC_DIR', get_template_directory());
 define('NC_URI', get_template_directory_uri());
 
@@ -40,6 +40,10 @@ add_action('after_setup_theme', static function (): void {
         'header-text' => false,
     ]);
     add_theme_support('post-formats', ['video', 'gallery']);
+    add_theme_support('woocommerce');
+    add_theme_support('wc-product-gallery-zoom');
+    add_theme_support('wc-product-gallery-lightbox');
+    add_theme_support('wc-product-gallery-slider');
     add_theme_support('html5', [
         'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets',
     ]);

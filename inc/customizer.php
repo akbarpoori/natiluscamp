@@ -37,12 +37,17 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
         'nc_show_videos'=>[true,__('نمایش بخش ویدئوها','natiluscamp')],
         'nc_show_sidebar'=>[true,__('نمایش سایدبار صفحه اصلی','natiluscamp')],
         'nc_show_shop_cta'=>[true,__('نمایش دکمه فروشگاه','natiluscamp')],
+        'nc_show_categorybar'=>[true,__('نمایش نوار دسته‌بندی زیر هدر','natiluscamp')],
+        'nc_show_home_store_cta'=>[true,__('نمایش دعوت به فروشگاه در صفحه اصلی','natiluscamp')],
+        'nc_show_front_content'=>[false,__('نمایش محتوای صفحه اصلی استاتیک بعد از بخش‌های مجله','natiluscamp')],
     ] as $id=>[$default,$label]) {
         $wp_customize->add_setting($id,['default'=>$default,'sanitize_callback'=>'nc_sanitize_checkbox']);
         $wp_customize->add_control($id,['section'=>'nc_layout','label'=>$label,'type'=>'checkbox']);
     }
     $wp_customize->add_setting('nc_video_category', ['default'=>0,'sanitize_callback'=>'absint']);
     $wp_customize->add_control('nc_video_category', ['section'=>'nc_layout','label'=>__('دسته ویدئوها (صفر = تشخیص خودکار)','natiluscamp'),'type'=>'dropdown','choices'=>[0=>__('تشخیص خودکار','natiluscamp')]+wp_list_pluck(get_categories(['hide_empty'=>false]),'name','term_id')]);
+    $wp_customize->add_setting('nc_reelshive_gallery_id', ['default'=>0,'sanitize_callback'=>'absint']);
+    $wp_customize->add_control('nc_reelshive_gallery_id', ['section'=>'nc_layout','label'=>__('شناسه گالری ReelsHive (صفر = تشخیص خودکار)','natiluscamp'),'type'=>'number','input_attrs'=>['min'=>0]]);
     $wp_customize->add_setting('nc_sidebar_position',['default'=>'left','sanitize_callback'=>'nc_sanitize_select']);
     $wp_customize->add_control('nc_sidebar_position',['section'=>'nc_layout','label'=>__('محل سایدبار','natiluscamp'),'type'=>'select','choices'=>['left'=>__('چپ','natiluscamp'),'right'=>__('راست','natiluscamp')]]);
 

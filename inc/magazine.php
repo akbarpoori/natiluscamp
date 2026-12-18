@@ -99,3 +99,59 @@ function nc_home_article_card(WP_Post $post): void
 {
     nc_post_card((int) $post->ID);
 }
+
+function nc_reelshive_gallery_id(): int
+{
+    $configured = (int) get_theme_mod('nc_reelshive_gallery_id', 0);
+    if ($configured) {
+        return $configured;
+    }
+    if (!post_type_exists('reelshive')) {
+        return 0;
+    }
+    $q = nc_mag_query([
+        'post_type' => 'reelshive',
+        'posts_per_page' => 1,
+        'meta_query' => [[ 'key' => '_reelshive_gallery_order', 'compare' => 'EXISTS' ]],
+    ]);
+    return !empty($q->posts) ? (int) $q->posts[0]->ID : 0;
+}
+
+function nc_render_home_videos(array $video_posts): void
+{
+    if (!empty($video_posts)) :
+        $lead_video = array_shift($video_posts);
+        ?>
+        <section class="nc-video-section">
+            <div class="nc-container nc-video-grid">
+                <div class="nc-video-lead">
+                    <?php nc_overlay_card($lead_video, 'large'); ?>
+                </div>
+                <div class="nc-video-list">
+                    <div class="nc-section-head nc-section-head-invert"><h2><?php esc_html_e('ویدئوهای مجله', 'natiluscamp'); ?></h2></div>
+                    <?php foreach (array_slice($video_posts, 0, 4) as $post) : nc_mini_list_item($post); endforeach; ?>
+                    <?php if (is_active_sidebar('video-sidebar')) dynamic_sidebar('video-sidebar'); ?>
+                </div>
+            </div>
+        </section>
+        <?php
+        return;
+    endif;
+
+    $gallery_id = nc_reelshive_gallery_id();
+    if ($gallery_id && shortcode_exists('reelshive_gallery')) :
+        ?>
+        <section class="nc-video-section nc-reelshive-section">
+            <div class="nc-container nc-reelshive-wrap">
+                <div class="nc-reelshive-copy">
+                    <span class="nc-section-badge"><?php esc_html_e('ویدئو و ریل', 'natiluscamp'); ?></span>
+                    <h2><?php esc_html_e('ویدئوهای مجله', 'natiluscamp'); ?></h2>
+                    <p><?php esc_html_e('ریل‌ها و ویدئوهای کوتاه ناتیلوس را مستقیم داخل مجله ببین؛ از معرفی تجهیزات تا تجربه‌های مسیر و کمپ.', 'natiluscamp'); ?></p>
+                    <a class="nc-btn nc-btn-ghost" href="<?php echo esc_url(get_permalink($gallery_id)); ?>"><?php esc_html_e('همه ویدئوها', 'natiluscamp'); ?></a>
+                </div>
+                <div class="nc-reelshive-gallery"><?php echo do_shortcode('[reelshive_gallery id="' . (int) $gallery_id . '"]'); ?></div>
+            </div>
+        </section>
+        <?php
+    endif;
+}

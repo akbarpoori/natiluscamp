@@ -39,6 +39,8 @@ $video_posts = nc_get_video_posts(18);
                     </article>
                 <?php endforeach; ?>
             </div>
+        <?php elseif (nc_reelshive_gallery_id() && shortcode_exists('reelshive_gallery')) : ?>
+            <div class="nc-page-reelshive"><?php echo do_shortcode('[reelshive_gallery id="' . (int) nc_reelshive_gallery_id() . '"]'); ?></div>
         <?php else : ?>
             <?php get_template_part('template-parts/content', 'none'); ?>
         <?php endif; ?>

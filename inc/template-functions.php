@@ -97,6 +97,13 @@ if (!function_exists('nc_fallback_menu')) {
 }
 
 
+if (!function_exists('nc_store_cta')) {
+    function nc_store_cta(): void
+    {
+        echo '<section class="nc-store-cta nc-container"><div><span class="nc-section-badge">' . esc_html__('فروشگاه کمپ ناتیلوس', 'natiluscamp') . '</span><h2>' . esc_html__('تجهیزات درست برای مسیر درست', 'natiluscamp') . '</h2><p>' . esc_html__('بعد از خواندن راهنما و انتخاب مسیر، مدل‌های مناسب را در فروشگاه ناتیلوس مقایسه و انتخاب کن.', 'natiluscamp') . '</p></div><a class="nc-btn nc-btn-primary" href="' . esc_url(nc_store_url('shop/')) . '">' . esc_html__('مشاهده فروشگاه', 'natiluscamp') . '</a></section>';
+    }
+}
+
 if (!function_exists('nc_fallback_sidebar_widgets')) {
     function nc_fallback_sidebar_widgets(): void
     {
@@ -327,3 +334,50 @@ if (!function_exists('nc_fallback_schema')) {
     }
 }
 add_action('wp_head', 'nc_fallback_schema', 6);
+
+if (!function_exists('nc_fallback_content_schema')) {
+    function nc_fallback_content_schema(): void
+    {
+        if (nc_has_seo_plugin()) {
+            return;
+        }
+        $items = [[
+            '@type' => 'ListItem',
+            'position' => 1,
+            'name' => __('خانه', 'natiluscamp'),
+            'item' => home_url('/'),
+        ]];
+        $graph = [];
+        if (is_singular('post')) {
+            $post_id = get_the_ID();
+            $cats = get_the_category($post_id);
+            if (!empty($cats)) {
+                $items[] = ['@type' => 'ListItem', 'position' => 2, 'name' => $cats[0]->name, 'item' => get_category_link($cats[0])];
+            }
+            $items[] = ['@type' => 'ListItem', 'position' => count($items) + 1, 'name' => get_the_title($post_id), 'item' => get_permalink($post_id)];
+            $image = has_post_thumbnail($post_id) ? get_the_post_thumbnail_url($post_id, 'nc-wide') : trim((string) get_theme_mod('nc_default_og_image', ''));
+            $graph[] = array_filter([
+                '@type' => 'Article',
+                '@id' => get_permalink($post_id) . '#article',
+                'headline' => get_the_title($post_id),
+                'description' => wp_html_excerpt(wp_strip_all_tags(get_the_excerpt($post_id)), 180, ''),
+                'inLanguage' => get_bloginfo('language'),
+                'datePublished' => get_the_date(DATE_W3C, $post_id),
+                'dateModified' => get_the_modified_date(DATE_W3C, $post_id),
+                'mainEntityOfPage' => get_permalink($post_id),
+                'image' => $image ?: null,
+                'author' => ['@type' => 'Person', 'name' => get_the_author_meta('display_name', (int) get_post_field('post_author', $post_id))],
+                'publisher' => ['@id' => home_url('/#organization')],
+            ]);
+        } elseif (is_category() || is_tag() || is_archive()) {
+            $items[] = ['@type' => 'ListItem', 'position' => 2, 'name' => wp_strip_all_tags(get_the_archive_title()), 'item' => home_url(add_query_arg([], ''))];
+        }
+        if (count($items) > 1) {
+            $graph[] = ['@type' => 'BreadcrumbList', 'itemListElement' => $items];
+        }
+        if (!empty($graph)) {
+            echo '<script type="application/ld+json">' . wp_json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . '</script>' . "\n";
+        }
+    }
+}
+add_action('wp_head', 'nc_fallback_content_schema', 7);

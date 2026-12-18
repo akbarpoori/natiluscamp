@@ -63,21 +63,11 @@ $video_posts = nc_get_video_posts(6);
         </section>
     <?php endif; ?>
 
-    <?php if (get_theme_mod('nc_show_videos', true) && !empty($video_posts) && !is_paged()) : ?>
-        <?php $lead_video = array_shift($video_posts); ?>
-        <section class="nc-video-section">
-            <div class="nc-container nc-video-grid">
-                <div class="nc-video-lead">
-                    <?php nc_overlay_card($lead_video, 'large'); ?>
-                </div>
-                <div class="nc-video-list">
-                    <div class="nc-section-head nc-section-head-invert"><h2><?php esc_html_e('ویدئوهای مجله', 'natiluscamp'); ?></h2></div>
-                    <?php foreach (array_slice($video_posts, 0, 4) as $post) : nc_mini_list_item($post); endforeach; ?>
-                    <?php if (is_active_sidebar('video-sidebar')) dynamic_sidebar('video-sidebar'); ?>
-                </div>
-            </div>
-        </section>
+    <?php if (get_theme_mod('nc_show_videos', true)) : ?>
+        <?php nc_render_home_videos($video_posts); ?>
     <?php endif; ?>
+
+    <?php if (get_theme_mod('nc_show_home_store_cta', true)) nc_store_cta(); ?>
 
     <div class="nc-container nc-home-main <?php echo esc_attr('sidebar-' . get_theme_mod('nc_sidebar_position', 'left')); ?>">
         <div class="nc-content-area">

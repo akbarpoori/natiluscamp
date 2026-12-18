@@ -39,13 +39,37 @@
             <button class="nc-menu-toggle" type="button" aria-expanded="false" aria-controls="nc-mobile-panel" aria-label="<?php esc_attr_e('باز کردن منو', 'natiluscamp'); ?>"><span></span><span></span><span></span></button>
         </div>
     </div>
-    <?php if (get_theme_mod('nc_show_categorybar', true)) : ?>
+    <?php
+    $nc_category_items = [];
+    if (!has_nav_menu('top')) {
+        $nc_primary_urls = [];
+        $nc_locations = get_nav_menu_locations();
+        if (!empty($nc_locations['primary'])) {
+            foreach ((array) wp_get_nav_menu_items($nc_locations['primary']) as $nc_menu_item) {
+                $nc_primary_urls[] = strtolower(untrailingslashit((string) (wp_parse_url($nc_menu_item->url, PHP_URL_PATH) ?: '/')));
+            }
+        }
+        foreach (get_categories(['hide_empty' => false, 'number' => 9, 'orderby' => 'count', 'order' => 'DESC']) as $nc_category) {
+            $nc_link = get_category_link($nc_category);
+            $nc_key = strtolower(untrailingslashit((string) (wp_parse_url($nc_link, PHP_URL_PATH) ?: '/')));
+            if (get_theme_mod('nc_categorybar_dedupe_primary', true) && in_array($nc_key, $nc_primary_urls, true)) {
+                continue;
+            }
+            $nc_category_items[] = [$nc_link, $nc_category->name];
+        }
+    }
+    ?>
+    <?php if (get_theme_mod('nc_show_categorybar', true) && (has_nav_menu('top') || !empty($nc_category_items))) : ?>
     <nav class="nc-categorybar" aria-label="<?php esc_attr_e('دسته‌بندی مجله', 'natiluscamp'); ?>">
         <div class="nc-container">
             <?php if (has_nav_menu('top')) : ?>
                 <?php wp_nav_menu(['theme_location' => 'top', 'container' => false, 'menu_class' => 'nc-category-menu', 'fallback_cb' => false, 'depth' => 1]); ?>
             <?php else : ?>
-                <ul class="nc-category-menu"><?php wp_list_categories(['title_li' => '', 'number' => 9, 'orderby' => 'count', 'order' => 'DESC']); ?></ul>
+                <ul class="nc-category-menu">
+                    <?php foreach ($nc_category_items as [$nc_link, $nc_name]) : ?>
+                        <li><a href="<?php echo esc_url($nc_link); ?>"><?php echo esc_html($nc_name); ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
             <?php endif; ?>
         </div>
     </nav>

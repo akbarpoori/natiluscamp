@@ -38,6 +38,7 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
         'nc_show_sidebar'=>[true,__('نمایش سایدبار صفحه اصلی','natiluscamp')],
         'nc_show_shop_cta'=>[true,__('نمایش دکمه فروشگاه','natiluscamp')],
         'nc_show_categorybar'=>[true,__('نمایش نوار دسته‌بندی زیر هدر','natiluscamp')],
+        'nc_categorybar_dedupe_primary'=>[true,__('حذف دسته‌هایی که در منوی اصلی وجود دارند','natiluscamp')],
         'nc_show_home_store_cta'=>[true,__('نمایش دعوت به فروشگاه در صفحه اصلی','natiluscamp')],
         'nc_show_front_content'=>[false,__('نمایش محتوای صفحه اصلی استاتیک بعد از بخش‌های مجله','natiluscamp')],
     ] as $id=>[$default,$label]) {

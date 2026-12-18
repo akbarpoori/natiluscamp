@@ -1,0 +1,19 @@
+@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-400.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-500.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-700.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-800.ttf") format("truetype");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-900.ttf") format("truetype");font-weight:900;font-style:normal;font-display:swap}
+
+body{
+  direction:rtl;
+  font-family:Vazirmatn,IRANSans,Tahoma,Arial,sans-serif;
+  color:#26342e;
+  font-size:17px;
+  line-height:2.02;
+  background:#fff;
+}
+h1,h2,h3,h4{color:#0b4a3b;line-height:1.55}
+h2{border-right:4px solid #e8522d;padding-right:14px}
+a{color:#0b4a3b}
+blockquote{border-right:4px solid #e8522d;background:#fff7f2;padding:18px 22px;margin-right:0}
+img{border-radius:14px}

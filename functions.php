@@ -1,0 +1,87 @@
+<?php
+/**
+ * Natilus Camp theme bootstrap.
+ *
+ * @package NatilusCamp
+ */
+
+defined('ABSPATH') || exit;
+
+define('NC_VERSION', '0.1.0');
+define('NC_DIR', get_template_directory());
+define('NC_URI', get_template_directory_uri());
+
+require_once NC_DIR . '/inc/template-functions.php';
+
+add_action('after_setup_theme', static function (): void {
+    load_theme_textdomain('natiluscamp', NC_DIR . '/languages');
+
+    add_theme_support('automatic-feed-links');
+    add_theme_support('title-tag');
+    add_theme_support('post-thumbnails');
+    add_theme_support('responsive-embeds');
+    add_theme_support('align-wide');
+    add_theme_support('wp-block-styles');
+    add_theme_support('customize-selective-refresh-widgets');
+    add_theme_support('html5', [
+        'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets',
+    ]);
+    add_theme_support('custom-logo', [
+        'height'      => 120,
+        'width'       => 360,
+        'flex-height' => true,
+        'flex-width'  => true,
+    ]);
+
+    register_nav_menus([
+        'primary' => __('منوی اصلی', 'natiluscamp'),
+        'footer'  => __('منوی فوتر', 'natiluscamp'),
+    ]);
+
+    set_post_thumbnail_size(960, 540, true);
+    add_image_size('nc-card', 640, 400, true);
+    add_image_size('nc-wide', 1280, 620, true);
+
+    add_editor_style('assets/css/editor.css');
+});
+
+add_action('widgets_init', static function (): void {
+    $widget_args = [
+        'before_widget' => '<section id="%1$s" class="nc-widget %2$s">',
+        'after_widget'  => '</section>',
+        'before_title'  => '<h2 class="nc-widget-title">',
+        'after_title'   => '</h2>',
+    ];
+
+    register_sidebar(array_merge($widget_args, [
+        'name'        => __('سایدبار وبلاگ', 'natiluscamp'),
+        'id'          => 'blog-sidebar',
+        'description' => __('ابزارک‌های کنار نوشته‌ها و آرشیو وبلاگ', 'natiluscamp'),
+    ]));
+
+    foreach ([1, 2, 3] as $footer_col) {
+        register_sidebar(array_merge($widget_args, [
+            'name'        => sprintf(__('ستون فوتر %d', 'natiluscamp'), $footer_col),
+            'id'          => 'footer-' . $footer_col,
+            'description' => __('ابزارک‌های پایانی سایت', 'natiluscamp'),
+        ]));
+    }
+});
+
+add_action('wp_enqueue_scripts', static function (): void {
+    wp_enqueue_style('natiluscamp-main', NC_URI . '/assets/css/main.css', [], NC_VERSION);
+    wp_enqueue_script('natiluscamp-main', NC_URI . '/assets/js/main.js', [], NC_VERSION, true);
+});
+
+add_filter('body_class', static function (array $classes): array {
+    if (is_singular(['route', 'spot'])) {
+        $classes[] = 'nc-outdoor-single';
+    }
+    if (is_singular() && !is_page()) {
+        $classes[] = 'nc-reading';
+    }
+    return array_unique($classes);
+});
+
+add_filter('excerpt_length', static fn (): int => 24);
+add_filter('excerpt_more', static fn (): string => '…');

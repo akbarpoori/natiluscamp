@@ -1,6 +1,6 @@
 <?php
 /**
- * Theme header.
+ * Site header.
  *
  * @package NatilusCamp
  */
@@ -14,49 +14,51 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="nc-skip-link" href="#nc-content"><?php esc_html_e('پرش به محتوا', 'natiluscamp'); ?></a>
-
 <header class="nc-site-header">
-    <div class="nc-header-inner">
-        <div class="nc-brand">
+    <div class="nc-topbar nc-container">
+        <div class="nc-brand-box">
             <?php if (has_custom_logo()) : ?>
                 <?php the_custom_logo(); ?>
             <?php else : ?>
-                <a class="nc-logo" href="<?php echo esc_url(home_url('/')); ?>" rel="home">
-                    <span class="nc-logo-main">NATILUS</span>
-                    <span class="nc-logo-sub">CAMP STORE</span>
+                <a class="nc-brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php bloginfo('name'); ?>">
+                    <span class="nc-brand-main"><?php esc_html_e('NATILUS', 'natiluscamp'); ?></span>
+                    <span class="nc-brand-sub"><?php esc_html_e('CAMP MAG', 'natiluscamp'); ?></span>
                 </a>
             <?php endif; ?>
         </div>
-
-        <button class="nc-nav-toggle" type="button" aria-expanded="false" aria-controls="nc-primary-menu">
-            <span class="nc-toggle-bar"></span><span class="nc-toggle-bar"></span><span class="nc-toggle-bar"></span>
-            <span class="screen-reader-text"><?php esc_html_e('باز کردن منو', 'natiluscamp'); ?></span>
-        </button>
-
-        <nav class="nc-primary-nav" aria-label="<?php esc_attr_e('ناوبری اصلی', 'natiluscamp'); ?>">
-            <?php
-            wp_nav_menu([
-                'theme_location' => 'primary',
-                'menu_id'        => 'nc-primary-menu',
-                'container'      => false,
-                'menu_class'     => 'nc-menu',
-                'fallback_cb'    => 'nc_fallback_menu',
-                'depth'          => 2,
-            ]);
-            ?>
+        <nav class="nc-primary-nav" aria-label="<?php esc_attr_e('منوی اصلی', 'natiluscamp'); ?>">
+            <?php wp_nav_menu(['theme_location' => 'primary', 'container' => false, 'menu_class' => 'nc-menu', 'fallback_cb' => 'nc_fallback_menu', 'depth' => 2]); ?>
         </nav>
-
         <div class="nc-header-actions">
-            <button class="nc-search-toggle" type="button" aria-expanded="false" aria-controls="nc-header-search" aria-label="<?php esc_attr_e('جستجو', 'natiluscamp'); ?>">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 20-4.8-4.8a7.2 7.2 0 1 0-1.4 1.4L19.6 21 21 20ZM5 11.2a6.2 6.2 0 1 1 12.4 0 6.2 6.2 0 0 1-12.4 0Z"/></svg>
+            <button class="nc-icon-btn nc-search-toggle" type="button" aria-expanded="false" aria-controls="nc-header-search" aria-label="<?php esc_attr_e('جستجو', 'natiluscamp'); ?>">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="m21 19.6-5.8-5.8a7.5 7.5 0 1 0-1.4 1.4l5.8 5.8a1 1 0 0 0 1.4-1.4ZM4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0Z"/></svg>
             </button>
-            <a class="nc-shop-link" href="<?php echo esc_url(nc_store_url('shop/')); ?>"><?php esc_html_e('فروشگاه', 'natiluscamp'); ?></a>
+            <?php if (get_theme_mod('nc_show_shop_cta', true)) : ?>
+                <a class="nc-shop-link" href="<?php echo esc_url(nc_store_url('shop/')); ?>"><?php esc_html_e('فروشگاه', 'natiluscamp'); ?></a>
+            <?php endif; ?>
+            <button class="nc-menu-toggle" type="button" aria-expanded="false" aria-controls="nc-mobile-panel" aria-label="<?php esc_attr_e('باز کردن منو', 'natiluscamp'); ?>"><span></span><span></span><span></span></button>
         </div>
     </div>
-
+    <nav class="nc-categorybar" aria-label="<?php esc_attr_e('دسته‌بندی مجله', 'natiluscamp'); ?>">
+        <div class="nc-container">
+            <?php if (has_nav_menu('top')) : ?>
+                <?php wp_nav_menu(['theme_location' => 'top', 'container' => false, 'menu_class' => 'nc-category-menu', 'fallback_cb' => false, 'depth' => 1]); ?>
+            <?php else : ?>
+                <ul class="nc-category-menu"><?php wp_list_categories(['title_li' => '', 'number' => 9, 'orderby' => 'count', 'order' => 'DESC']); ?></ul>
+            <?php endif; ?>
+        </div>
+    </nav>
     <div id="nc-header-search" class="nc-header-search" hidden>
-        <?php get_search_form(); ?>
+        <div class="nc-container nc-search-inner">
+            <?php get_search_form(); ?>
+            <span><?php esc_html_e('جستجو در راهنماها، مسیرها و تجهیزات', 'natiluscamp'); ?></span>
+        </div>
+    </div>
+    <div id="nc-mobile-panel" class="nc-mobile-panel" hidden>
+        <nav aria-label="<?php esc_attr_e('منوی موبایل', 'natiluscamp'); ?>">
+            <?php wp_nav_menu(['theme_location' => 'primary', 'container' => false, 'menu_class' => 'nc-mobile-menu', 'fallback_cb' => 'nc_fallback_menu', 'depth' => 2]); ?>
+        </nav>
+        <a class="nc-btn nc-btn-primary" href="<?php echo esc_url(nc_store_url('shop/')); ?>"><?php esc_html_e('ورود به فروشگاه', 'natiluscamp'); ?></a>
     </div>
 </header>
-
 <div id="nc-content" class="nc-site-content">

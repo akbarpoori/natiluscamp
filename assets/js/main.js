@@ -1,21 +1,14 @@
 (function(){
   'use strict';
-  var navToggle=document.querySelector('.nc-nav-toggle');
-  var nav=document.querySelector('.nc-primary-nav');
-  if(navToggle&&nav){
-    navToggle.addEventListener('click',function(){
-      var open=nav.classList.toggle('is-open');
-      navToggle.setAttribute('aria-expanded',open?'true':'false');
+  var menuToggle=document.querySelector('.nc-menu-toggle');
+  var mobilePanel=document.getElementById('nc-mobile-panel');
+  if(menuToggle&&mobilePanel){
+    menuToggle.addEventListener('click',function(){
+      var open=mobilePanel.hasAttribute('hidden');
+      if(open){mobilePanel.removeAttribute('hidden')}else{mobilePanel.setAttribute('hidden','hidden')}
+      menuToggle.setAttribute('aria-expanded',open?'true':'false');
     });
   }
-
-  document.querySelectorAll('.nc-entry-content > table, .nc-entry-content table').forEach(function(table){
-    if(table.parentElement&&table.parentElement.classList.contains('nc-table-wrap'))return;
-    var wrap=document.createElement('div');
-    wrap.className='nc-table-wrap';
-    table.parentNode.insertBefore(wrap,table);
-    wrap.appendChild(table);
-  });
 
   var searchToggle=document.querySelector('.nc-search-toggle');
   var search=document.getElementById('nc-header-search');
@@ -27,4 +20,23 @@
       if(open){var field=search.querySelector('input[type="search"]');if(field){field.focus()}}
     });
   }
+
+  document.querySelectorAll('.nc-entry-content table').forEach(function(table){
+    if(table.parentElement&&table.parentElement.classList.contains('nc-table-wrap'))return;
+    var wrap=document.createElement('div');
+    wrap.className='nc-table-wrap';
+    table.parentNode.insertBefore(wrap,table);
+    wrap.appendChild(table);
+  });
+
+  document.querySelectorAll('.nc-editor-picks').forEach(function(section){
+    var scroller=section.querySelector('.nc-picks-scroller');
+    if(!scroller)return;
+    section.querySelectorAll('[data-scroll]').forEach(function(button){
+      button.addEventListener('click',function(){
+        var dir=button.getAttribute('data-scroll')==='next'?-1:1;
+        scroller.scrollBy({left:dir*Math.min(620,scroller.clientWidth*.85),behavior:'smooth'});
+      });
+    });
+  });
 })();

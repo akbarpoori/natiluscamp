@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "790px",
+      "wideSize": "1120px"
+    },
+    "color": {
+      "custom": true,
+      "customGradient": true,
+      "link": true,
+      "palette": [
+        { "slug": "natilus-green", "color": "#0b4a3b", "name": "سبز ناتیلوس" },
+        { "slug": "natilus-orange", "color": "#e8522d", "name": "نارنجی ناتیلوس" },
+        { "slug": "ink", "color": "#17231f", "name": "متن" },
+        { "slug": "soft", "color": "#f5f6f2", "name": "پس‌زمینه روشن" },
+        { "slug": "white", "color": "#ffffff", "name": "سفید" }
+      ]
+    },
+    "typography": {
+      "customFontSize": true,
+      "lineHeight": true,
+      "fontFamilies": [
+        {
+          "slug": "vazirmatn",
+          "name": "وزیرمتن",
+          "fontFamily": "Vazirmatn, Tahoma, Arial, sans-serif"
+        }
+      ]
+    },
+    "spacing": {
+      "customMargin": true,
+      "customPadding": true,
+      "units": ["px", "em", "rem", "%"]
+    }
+  },
+  "styles": {
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--vazirmatn)",
+      "lineHeight": "1.9"
+    },
+    "color": {
+      "text": "#17231f",
+      "background": "#f5f6f2"
+    },
+    "elements": {
+      "link": {
+        "color": { "text": "#0b4a3b" }
+      },
+      "heading": {
+        "color": { "text": "#0b4a3b" }
+      }
+    }
+  }
+}

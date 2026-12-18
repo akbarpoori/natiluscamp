@@ -39,6 +39,7 @@ get_header();
                         </div>
                     <?php endif; ?>
 
+                    <?php if (get_theme_mod('nc_show_author_box', true)) : ?>
                     <div class="nc-author-box">
                         <div class="nc-author-avatar"><?php echo get_avatar(get_the_author_meta('ID'), 72); ?></div>
                         <div>
@@ -46,8 +47,13 @@ get_header();
                             <p><?php echo esc_html(get_the_author_meta('description') ?: __('تحریریه مجله ناتیلوس کمپ استور', 'natiluscamp')); ?></p>
                         </div>
                     </div>
+                    <?php endif; ?>
 
-                    <?php comments_template(); ?>
+                    <?php if (comments_open() || get_comments_number()) : ?>
+                        <div class="nc-comments">
+                            <?php comments_template(); ?>
+                        </div>
+                    <?php endif; ?>
                 </div>
 
                 <?php if (!$wide) : ?>

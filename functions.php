@@ -7,11 +7,13 @@
 
 defined('ABSPATH') || exit;
 
-define('NC_VERSION', '0.1.0');
+define('NC_VERSION', '0.2.0');
 define('NC_DIR', get_template_directory());
 define('NC_URI', get_template_directory_uri());
 
 require_once NC_DIR . '/inc/template-functions.php';
+require_once NC_DIR . '/inc/magazine.php';
+require_once NC_DIR . '/inc/customizer.php';
 
 add_action('after_setup_theme', static function (): void {
     load_theme_textdomain('natiluscamp', NC_DIR . '/languages');
@@ -23,6 +25,16 @@ add_action('after_setup_theme', static function (): void {
     add_theme_support('align-wide');
     add_theme_support('wp-block-styles');
     add_theme_support('customize-selective-refresh-widgets');
+    add_theme_support('custom-background');
+    add_theme_support('custom-header', [
+        'default-image' => '',
+        'width' => 1600,
+        'height' => 420,
+        'flex-width' => true,
+        'flex-height' => true,
+        'header-text' => false,
+    ]);
+    add_theme_support('post-formats', ['video', 'gallery']);
     add_theme_support('html5', [
         'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets',
     ]);
@@ -36,6 +48,7 @@ add_action('after_setup_theme', static function (): void {
     register_nav_menus([
         'primary' => __('منوی اصلی', 'natiluscamp'),
         'footer'  => __('منوی فوتر', 'natiluscamp'),
+        'top'     => __('منوی دسته‌بندی بالای مجله', 'natiluscamp'),
     ]);
 
     set_post_thumbnail_size(960, 540, true);
@@ -52,6 +65,18 @@ add_action('widgets_init', static function (): void {
         'before_title'  => '<h2 class="nc-widget-title">',
         'after_title'   => '</h2>',
     ];
+
+    register_sidebar(array_merge($widget_args, [
+        'name'        => __('سایدبار صفحه اصلی مجله', 'natiluscamp'),
+        'id'          => 'home-sidebar',
+        'description' => __('ابزارک‌های کنار گرید صفحه اصلی مجله', 'natiluscamp'),
+    ]));
+
+    register_sidebar(array_merge($widget_args, [
+        'name'        => __('ناحیه ابزارک بخش ویدئوها', 'natiluscamp'),
+        'id'          => 'video-sidebar',
+        'description' => __('ابزارک‌های کنار بخش ویدئوهای صفحه اصلی', 'natiluscamp'),
+    ]));
 
     register_sidebar(array_merge($widget_args, [
         'name'        => __('سایدبار وبلاگ', 'natiluscamp'),
@@ -81,6 +106,16 @@ add_filter('body_class', static function (array $classes): array {
         $classes[] = 'nc-reading';
     }
     return array_unique($classes);
+});
+
+
+add_action('pre_get_posts', static function (WP_Query $query): void {
+    if (is_admin() || !$query->is_main_query() || !$query->is_archive()) {
+        return;
+    }
+    if (isset($_GET['nc_order']) && 'commented' === sanitize_key(wp_unslash($_GET['nc_order']))) {
+        $query->set('orderby', 'comment_count date');
+    }
 });
 
 add_filter('excerpt_length', static fn (): int => 24);

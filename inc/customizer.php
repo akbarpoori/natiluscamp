@@ -11,6 +11,13 @@ function nc_sanitize_checkbox($checked): bool { return isset($checked) && true =
 function nc_sanitize_select($input, $setting) { $control=$setting->manager->get_control($setting->id); return array_key_exists($input,(array)$control->choices) ? $input : $setting->default; }
 
 add_action('customize_register', static function (WP_Customize_Manager $wp_customize): void {
+    $wp_customize->get_setting('blogname')->transport = 'postMessage';
+    $wp_customize->get_setting('blogdescription')->transport = 'postMessage';
+    if (isset($wp_customize->selective_refresh)) {
+        $wp_customize->selective_refresh->add_partial('blogname', ['selector' => '.nc-brand-main', 'render_callback' => static fn () => get_bloginfo('name')]);
+        $wp_customize->selective_refresh->add_partial('blogdescription', ['selector' => '.nc-footer-brand p', 'render_callback' => static fn () => get_bloginfo('description')]);
+    }
+
     $wp_customize->add_panel('nc_magazine', ['title' => __('تنظیمات مجله ناتیلوس', 'natiluscamp'), 'priority' => 25]);
 
     $wp_customize->add_section('nc_colors', ['title' => __('رنگ و هویت بصری', 'natiluscamp'), 'panel' => 'nc_magazine']);

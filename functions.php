@@ -14,7 +14,9 @@ define('NC_URI', get_template_directory_uri());
 require_once NC_DIR . '/inc/template-functions.php';
 require_once NC_DIR . '/inc/magazine.php';
 require_once NC_DIR . '/inc/customizer.php';
+require_once NC_DIR . '/inc/category-colors.php';
 require_once NC_DIR . '/inc/block-patterns.php';
+require_once NC_DIR . '/inc/admin-page.php';
 
 if (!isset($content_width)) {
     $content_width = 790;

@@ -179,7 +179,9 @@ if (!function_exists('nc_post_card')) {
         if ('' !== $kicker) {
             echo '<span class="nc-card-cat nc-card-kicker">' . esc_html($kicker) . '</span>';
         } elseif (!empty($cats)) {
-            echo '<a class="nc-card-cat" href="' . esc_url(get_category_link($cats[0])) . '">' . esc_html($cats[0]->name) . '</a>';
+            $cat_color = function_exists('nc_category_color') ? nc_category_color((int) $cats[0]->term_id) : '';
+            $cat_style = $cat_color ? ' style="--nc-cat-color:' . esc_attr($cat_color) . '"' : '';
+            echo '<a class="nc-card-cat"' . $cat_style . ' href="' . esc_url(get_category_link($cats[0])) . '">' . esc_html($cats[0]->name) . '</a>';
         }
         echo '<h2 class="nc-card-title"><a href="' . esc_url(get_permalink($post_id)) . '">' . esc_html(get_the_title($post_id)) . '</a></h2>';
         if (get_theme_mod('nc_show_card_meta', true)) {

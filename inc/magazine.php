@@ -85,7 +85,10 @@ function nc_overlay_card(WP_Post $post, string $size = 'large'): void
         echo '<span class="nc-thumb-fallback"></span>';
     }
     echo '<span class="nc-overlay-shade"></span><span class="nc-overlay-body">';
-    if (!empty($cats)) echo '<span class="nc-pill">' . esc_html($cats[0]->name) . '</span>';
+    if (!empty($cats)) {
+        $cat_color = function_exists('nc_category_color') ? nc_category_color((int) $cats[0]->term_id) : '';
+        echo '<span class="nc-pill"' . ($cat_color ? ' style="background:' . esc_attr($cat_color) . '"' : '') . '>' . esc_html($cats[0]->name) . '</span>';
+    }
     echo '<span class="nc-overlay-title">' . esc_html(get_the_title($id)) . '</span>';
     echo '</span></a></article>';
 }

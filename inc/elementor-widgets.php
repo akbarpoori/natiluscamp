@@ -202,7 +202,9 @@ class NC_Elementor_Category_Cards extends NC_Elementor_Base
         $this->render_section_title($settings);
         echo '<div class="nc-category-cards">';
         foreach ($cats as $cat) {
-            echo '<a class="nc-category-card" href="' . esc_url(get_category_link($cat)) . '"><span>' . esc_html($cat->name) . '</span><strong>' . esc_html(number_format_i18n($cat->count)) . ' ' . esc_html__('مطلب', 'natiluscamp') . '</strong><small>' . esc_html(wp_html_excerpt((string) $cat->description, 90, '')) . '</small></a>';
+            $color = function_exists('nc_category_color') ? nc_category_color((int) $cat->term_id) : '';
+            $style = $color ? ' style="--nc-cat-color:' . esc_attr($color) . '"' : '';
+            echo '<a class="nc-category-card"' . $style . ' href="' . esc_url(get_category_link($cat)) . '"><span>' . esc_html($cat->name) . '</span><strong>' . esc_html(number_format_i18n($cat->count)) . ' ' . esc_html__('مطلب', 'natiluscamp') . '</strong><small>' . esc_html(wp_html_excerpt((string) $cat->description, 90, '')) . '</small></a>';
         }
         echo '</div>';
     }
@@ -231,6 +233,42 @@ class NC_Elementor_Store_CTA extends NC_Elementor_Base
     }
 }
 
+class NC_Elementor_Reelshive_Gallery extends NC_Elementor_Base
+{
+    public function get_name(): string { return 'nc_reelshive_gallery'; }
+    public function get_title(): string { return __('گالری ویدئو ReelsHive', 'natiluscamp'); }
+    public function get_icon(): string { return 'eicon-video-camera'; }
+
+    protected function register_controls(): void
+    {
+        $this->section_title_control(__('ویدئوهای مجله', 'natiluscamp'));
+        $this->add_control('gallery_id', ['label' => __('شناسه گالری (خالی = تشخیص خودکار)', 'natiluscamp'), 'type' => \Elementor\Controls_Manager::NUMBER, 'default' => 0, 'min' => 0]);
+        $this->add_control('show_copy', ['label' => __('نمایش متن معرفی و دکمه', 'natiluscamp'), 'type' => \Elementor\Controls_Manager::SWITCHER, 'default' => 'yes']);
+        $this->end_controls_section();
+    }
+
+    protected function render(): void
+    {
+        $settings = $this->get_settings_for_display();
+        $gallery_id = (int) ($settings['gallery_id'] ?? 0);
+        if (!$gallery_id && function_exists('nc_reelshive_gallery_id')) {
+            $gallery_id = nc_reelshive_gallery_id();
+        }
+        if (!$gallery_id || !shortcode_exists('reelshive_gallery')) {
+            echo '<p>' . esc_html__('گالری ReelsHive فعال یا پیدا نشد.', 'natiluscamp') . '</p>';
+            return;
+        }
+        echo '<div class="nc-el-reelshive">';
+        if ('yes' === ($settings['show_copy'] ?? '')) {
+            echo '<div class="nc-reelshive-copy nc-reelshive-copy-light"><h2>' . esc_html($settings['title'] ?? __('ویدئوهای مجله', 'natiluscamp')) . '</h2><p>' . esc_html__('ریل‌ها و ویدئوهای کوتاه ناتیلوس را مستقیم داخل مجله ببین.', 'natiluscamp') . '</p><a class="nc-btn nc-btn-primary" href="' . esc_url(get_permalink($gallery_id)) . '">' . esc_html__('همه ویدئوها', 'natiluscamp') . '</a></div>';
+        } else {
+            $this->render_section_title($settings);
+        }
+        echo '<div class="nc-reelshive-gallery">' . do_shortcode('[reelshive_gallery id="' . (int) $gallery_id . '"]') . '</div>';
+        echo '</div>';
+    }
+}
+
 class NC_Elementor_Route_Finder extends NC_Elementor_Base
 {
     public function get_name(): string { return 'nc_route_finder'; }
@@ -256,7 +294,7 @@ class NC_Elementor_Route_Finder extends NC_Elementor_Base
 
 function nc_register_elementor_widgets($widgets_manager): void
 {
-    foreach ([NC_Elementor_Posts_Grid::class, NC_Elementor_Iran_Map::class, NC_Elementor_Natilus_Products::class, NC_Elementor_Video_Posts::class, NC_Elementor_Editor_Picks::class, NC_Elementor_Category_Cards::class, NC_Elementor_Store_CTA::class, NC_Elementor_Route_Finder::class] as $class) {
+    foreach ([NC_Elementor_Posts_Grid::class, NC_Elementor_Iran_Map::class, NC_Elementor_Natilus_Products::class, NC_Elementor_Video_Posts::class, NC_Elementor_Editor_Picks::class, NC_Elementor_Category_Cards::class, NC_Elementor_Store_CTA::class, NC_Elementor_Reelshive_Gallery::class, NC_Elementor_Route_Finder::class] as $class) {
         if (method_exists($widgets_manager, 'register')) {
             $widgets_manager->register(new $class());
         } else {

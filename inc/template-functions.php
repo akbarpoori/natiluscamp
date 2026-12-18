@@ -92,6 +92,49 @@ if (!function_exists('nc_spots_archive_url')) {
     }
 }
 
+if (!function_exists('nc_template_page_url')) {
+    function nc_template_page_url(string $template): string
+    {
+        static $urls = [];
+        if (array_key_exists($template, $urls)) {
+            return $urls[$template];
+        }
+        $pages = get_posts([
+            'post_type' => 'page',
+            'post_status' => 'publish',
+            'posts_per_page' => 1,
+            'fields' => 'ids',
+            'no_found_rows' => true,
+            'meta_key' => '_wp_page_template',
+            'meta_value' => $template,
+        ]);
+        $urls[$template] = !empty($pages) ? (string) get_permalink((int) $pages[0]) : '';
+        return $urls[$template];
+    }
+}
+
+if (!function_exists('nc_routes_hub_url')) {
+    function nc_routes_hub_url(): string
+    {
+        $custom = trim((string) get_theme_mod('nc_outdoor_finder_url', ''));
+        if ('' !== $custom) {
+            return esc_url_raw($custom);
+        }
+        return nc_template_page_url('template-routes.php') ?: nc_routes_archive_url();
+    }
+}
+
+if (!function_exists('nc_videos_archive_url')) {
+    function nc_videos_archive_url(): string
+    {
+        $custom = trim((string) get_theme_mod('nc_videos_url', ''));
+        if ('' !== $custom) {
+            return esc_url_raw($custom);
+        }
+        return nc_template_page_url('page-videos.php');
+    }
+}
+
 if (!function_exists('nc_guide_category_url')) {
     function nc_guide_category_url(): string
     {

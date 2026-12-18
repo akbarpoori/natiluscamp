@@ -34,6 +34,9 @@
                 <a href="<?php echo esc_url(nc_magazine_url()); ?>"><?php esc_html_e('مجله', 'natiluscamp'); ?></a>
                 <a href="<?php echo esc_url(nc_routes_archive_url()); ?>"><?php esc_html_e('مسیرها', 'natiluscamp'); ?></a>
                 <a href="<?php echo esc_url(nc_spots_archive_url()); ?>"><?php esc_html_e('نقاط طبیعی و کمپ', 'natiluscamp'); ?></a>
+                <?php if (nc_videos_archive_url()) : ?>
+                    <a href="<?php echo esc_url(nc_videos_archive_url()); ?>"><?php esc_html_e('ویدئوها', 'natiluscamp'); ?></a>
+                <?php endif; ?>
                 <a href="<?php echo esc_url(nc_guide_category_url()); ?>"><?php esc_html_e('آموزش و راهنما', 'natiluscamp'); ?></a>
             </nav>
             <section class="nc-footer-links">

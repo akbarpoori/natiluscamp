@@ -56,6 +56,8 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
     $wp_customize->add_control('nc_video_category', ['section'=>'nc_layout','label'=>__('دسته ویدئوها (صفر = تشخیص خودکار)','natiluscamp'),'type'=>'dropdown','choices'=>[0=>__('تشخیص خودکار','natiluscamp')]+wp_list_pluck(get_categories(['hide_empty'=>false]),'name','term_id')]);
     $wp_customize->add_setting('nc_reelshive_gallery_id', ['default'=>0,'sanitize_callback'=>'absint']);
     $wp_customize->add_control('nc_reelshive_gallery_id', ['section'=>'nc_layout','label'=>__('شناسه گالری ReelsHive (صفر = تشخیص خودکار)','natiluscamp'),'type'=>'number','input_attrs'=>['min'=>0]]);
+    $wp_customize->add_setting('nc_videos_url', ['default'=>'','sanitize_callback'=>'esc_url_raw']);
+    $wp_customize->add_control('nc_videos_url', ['section'=>'nc_layout','label'=>__('آدرس سفارشی صفحه همه ویدئوها','natiluscamp'),'description'=>__('اگر خالی باشد، برگه‌ای با قالب «آرشیو ویدئوهای مجله» به‌صورت خودکار پیدا می‌شود.','natiluscamp'),'type'=>'url']);
     $wp_customize->add_setting('nc_sidebar_position',['default'=>'left','sanitize_callback'=>'nc_sanitize_select']);
     $wp_customize->add_control('nc_sidebar_position',['section'=>'nc_layout','label'=>__('محل سایدبار','natiluscamp'),'type'=>'select','choices'=>['left'=>__('چپ','natiluscamp'),'right'=>__('راست','natiluscamp')]]);
 
@@ -96,7 +98,7 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
         $wp_customize->add_control($id,['section'=>'nc_outdoor_home','label'=>$label,'type'=>'checkbox']);
     }
     $wp_customize->add_setting('nc_outdoor_finder_url', ['default'=>'','sanitize_callback'=>'esc_url_raw']);
-    $wp_customize->add_control('nc_outdoor_finder_url', ['section'=>'nc_outdoor_home','label'=>__('آدرس صفحه مسیر‌یاب/فیلتر پیشرفته','natiluscamp'),'description'=>__('اگر خالی باشد، آرشیو مسیرها باز می‌شود. می‌توانی برگه «مرکز مسیرها و نقشه ایران» را بسازی و آدرسش را اینجا بگذاری.','natiluscamp'),'type'=>'url']);
+    $wp_customize->add_control('nc_outdoor_finder_url', ['section'=>'nc_outdoor_home','label'=>__('آدرس صفحه مسیر‌یاب/فیلتر پیشرفته','natiluscamp'),'description'=>__('اگر خالی باشد، برگه‌ای با قالب «مرکز مسیرها و نقشه ایران» به‌صورت خودکار پیدا می‌شود و در نبود آن آرشیو مسیرها باز می‌شود.','natiluscamp'),'type'=>'url']);
     $wp_customize->add_setting('nc_outdoor_routes_count', ['default'=>3,'sanitize_callback'=>'absint']);
     $wp_customize->add_control('nc_outdoor_routes_count', ['section'=>'nc_outdoor_home','label'=>__('تعداد مسیرهای زیر نقشه','natiluscamp'),'type'=>'number','input_attrs'=>['min'=>2,'max'=>6]]);
 

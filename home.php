@@ -49,7 +49,7 @@ $video_posts = nc_get_video_posts(6);
                             <a class="nc-btn nc-btn-ghost" href="<?php echo esc_url(nc_spots_archive_url()); ?>"><?php esc_html_e('نقاط طبیعی و کمپ', 'natiluscamp'); ?></a>
                         <?php endif; ?>
                         <?php if (get_theme_mod('nc_outdoor_show_finder', true)) : ?>
-                            <a class="nc-btn nc-btn-ghost" href="<?php echo esc_url(get_theme_mod('nc_outdoor_finder_url') ?: nc_routes_archive_url()); ?>"><?php esc_html_e('مسیر‌یاب هوشمند', 'natiluscamp'); ?></a>
+                            <a class="nc-btn nc-btn-ghost" href="<?php echo esc_url(nc_routes_hub_url()); ?>"><?php esc_html_e('مسیر‌یاب هوشمند', 'natiluscamp'); ?></a>
                         <?php endif; ?>
                     </div>
                     <?php if (is_active_sidebar('home-outdoor')) dynamic_sidebar('home-outdoor'); ?>

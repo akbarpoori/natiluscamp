@@ -50,4 +50,24 @@
       });
     });
   });
+
+  var progress=document.querySelector('.nc-reading-progress span');
+  var content=document.querySelector('.nc-entry-content');
+  var backTop=document.querySelector('.nc-backtotop');
+  if(progress||backTop){
+    var updateScrollUi=function(){
+      if(progress&&content){
+        var start=content.getBoundingClientRect().top+window.scrollY;
+        var total=Math.max(1,content.offsetHeight-window.innerHeight*.45);
+        var percent=Math.max(0,Math.min(100,((window.scrollY-start)/total)*100));
+        progress.style.width=percent+'%';
+      }
+      if(backTop){backTop.classList.toggle('is-visible',window.scrollY>650)}
+    };
+    window.addEventListener('scroll',updateScrollUi,{passive:true});
+    window.addEventListener('resize',updateScrollUi);
+    updateScrollUi();
+  }
+  if(backTop){backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})})}
+
 })();

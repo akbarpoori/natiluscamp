@@ -77,7 +77,10 @@ function nc_overlay_card(WP_Post $post, string $size = 'large'): void
     echo '<article class="nc-overlay-card nc-overlay-' . esc_attr($size) . '">';
     echo '<a href="' . esc_url(get_permalink($id)) . '" aria-label="' . esc_attr(get_the_title($id)) . '">';
     if (has_post_thumbnail($id)) {
-        echo get_the_post_thumbnail($id, 'large' === $size ? 'nc-wide' : 'nc-card', ['loading' => 'lazy']);
+        $image_attrs = 'large' === $size
+            ? ['loading' => 'eager', 'fetchpriority' => 'high', 'decoding' => 'async']
+            : ['loading' => 'lazy', 'decoding' => 'async'];
+        echo get_the_post_thumbnail($id, 'large' === $size ? 'nc-wide' : 'nc-card', $image_attrs);
     } else {
         echo '<span class="nc-thumb-fallback"></span>';
     }

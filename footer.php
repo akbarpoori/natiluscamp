@@ -33,7 +33,7 @@
             <nav class="nc-footer-links" aria-label="<?php esc_attr_e('دسترسی سریع', 'natiluscamp'); ?>">
                 <h2><?php esc_html_e('دسترسی سریع', 'natiluscamp'); ?></h2>
                 <a href="<?php echo esc_url(nc_magazine_url()); ?>"><?php esc_html_e('مجله', 'natiluscamp'); ?></a>
-                <a href="<?php echo esc_url(home_url('/route/')); ?>"><?php esc_html_e('مسیرها', 'natiluscamp'); ?></a>
+                <a href="<?php echo esc_url(nc_routes_archive_url()); ?>"><?php esc_html_e('مسیرها', 'natiluscamp'); ?></a>
                 <a href="<?php echo esc_url(nc_guide_category_url()); ?>"><?php esc_html_e('آموزش و راهنما', 'natiluscamp'); ?></a>
                 <a href="<?php echo esc_url(nc_store_url('shop/')); ?>"><?php esc_html_e('فروشگاه', 'natiluscamp'); ?></a>
             </nav>
@@ -54,6 +54,14 @@
         </div>
     </div>
 </footer>
+<?php if (is_singular('post') && get_theme_mod('nc_show_reading_progress', true)) : ?>
+    <div class="nc-reading-progress" aria-hidden="true"><span></span></div>
+<?php endif; ?>
+<?php if (get_theme_mod('nc_show_backtotop', true)) : ?>
+    <button type="button" class="nc-backtotop" aria-label="<?php esc_attr_e('بازگشت به بالای صفحه', 'natiluscamp'); ?>">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 5.4 5.7 11.7l1.4 1.4 3.9-3.9V20h2v-10.8l3.9 3.9 1.4-1.4L12 5.4Z"/></svg>
+    </button>
+<?php endif; ?>
 <?php wp_footer(); ?>
 </body>
 </html>

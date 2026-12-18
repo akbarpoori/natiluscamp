@@ -51,9 +51,9 @@ $latest_posts = nc_mag_query(['posts_per_page' => (int) get_option('posts_per_pa
                     <h2><?php echo esc_html(get_theme_mod('nc_outdoor_title', __('مسیر بعدی سفر را روی نقشه ایران پیدا کن', 'natiluscamp'))); ?></h2>
                     <p><?php echo esc_html(get_theme_mod('nc_outdoor_subtitle', __('با نقشه تعاملی ایران‌اوت‌دور، مسیر و نقطه کمپ مناسب فصل، استان و سطح سختی را سریع‌تر انتخاب کن.', 'natiluscamp'))); ?></p>
                     <div class="nc-outdoor-actions">
-                        <a class="nc-btn nc-btn-primary" href="<?php echo esc_url(home_url('/route/')); ?>"><?php esc_html_e('همه مسیرها', 'natiluscamp'); ?></a>
+                        <a class="nc-btn nc-btn-primary" href="<?php echo esc_url(nc_routes_archive_url()); ?>"><?php esc_html_e('همه مسیرها', 'natiluscamp'); ?></a>
                         <?php if (get_theme_mod('nc_outdoor_show_finder', true)) : ?>
-                            <a class="nc-btn nc-btn-ghost" href="<?php echo esc_url(get_theme_mod('nc_outdoor_finder_url') ?: home_url('/route/')); ?>"><?php esc_html_e('مسیر‌یاب هوشمند', 'natiluscamp'); ?></a>
+                            <a class="nc-btn nc-btn-ghost" href="<?php echo esc_url(get_theme_mod('nc_outdoor_finder_url') ?: nc_routes_archive_url()); ?>"><?php esc_html_e('مسیر‌یاب هوشمند', 'natiluscamp'); ?></a>
                         <?php endif; ?>
                     </div>
                     <?php if (is_active_sidebar('home-outdoor')) dynamic_sidebar('home-outdoor'); ?>

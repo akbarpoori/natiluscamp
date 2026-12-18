@@ -39,7 +39,7 @@ get_header();
 
         <?php if (shortcode_exists('iran_routes')) : ?>
             <section class="nc-routes-list-panel">
-                <div class="nc-section-head"><h2><?php esc_html_e('مسیرهای منتخب', 'natiluscamp'); ?></h2><a href="<?php echo esc_url(home_url('/route/')); ?>"><?php esc_html_e('همه مسیرها', 'natiluscamp'); ?></a></div>
+                <div class="nc-section-head"><h2><?php esc_html_e('مسیرهای منتخب', 'natiluscamp'); ?></h2><a href="<?php echo esc_url(nc_routes_archive_url()); ?>"><?php esc_html_e('همه مسیرها', 'natiluscamp'); ?></a></div>
                 <?php echo do_shortcode('[iran_routes count="6" columns="3" more="yes"]'); ?>
             </section>
         <?php endif; ?>

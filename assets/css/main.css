@@ -1,8 +1,8 @@
-@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-400.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-500.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-700.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-800.ttf") format("truetype");font-weight:800;font-style:normal;font-display:swap}
-@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-900.ttf") format("truetype");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-400.woff2") format("woff2"),url("../fonts/vazirmatn-400.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-500.woff2") format("woff2"),url("../fonts/vazirmatn-500.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-700.woff2") format("woff2"),url("../fonts/vazirmatn-700.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-800.woff2") format("woff2"),url("../fonts/vazirmatn-800.ttf") format("truetype");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-900.woff2") format("woff2"),url("../fonts/vazirmatn-900.ttf") format("truetype");font-weight:900;font-style:normal;font-display:swap}
 
 /* Natilus Camp — خوانا، سبک و راست‌چین برای مجله فروشگاه کمپ */
 :root{
@@ -697,3 +697,32 @@ body{font-size:var(--nc-body-size,16px)}
 .nc-page-reelshive{background:#0f241d;border-radius:24px;padding:30px;color:#fff}
 .nc-outdoor-home .nc-btn-ghost{color:var(--nc-green);border-color:#bdd0c5;background:#fff}
 .nc-outdoor-home .nc-btn-ghost:hover{background:var(--nc-green);color:#fff;border-color:var(--nc-green)}
+.nc-woocommerce-shell{padding-top:8px}
+.nc-layout-shop{grid-template-columns:minmax(0,1fr) 280px;max-width:var(--nc-container);margin:auto}
+.woocommerce .woocommerce-ordering,.woocommerce .woocommerce-result-count{margin-bottom:18px}
+.woocommerce .woocommerce-ordering select{border:1px solid var(--nc-line);border-radius:10px;background:#fff;padding:8px 12px;font-family:inherit}
+.woocommerce span.onsale{inset-inline-start:12px;inset-inline-end:auto;top:12px;min-width:0;min-height:0;border-radius:999px;background:var(--nc-orange);padding:4px 10px;font-size:12px;line-height:1.6}
+.woocommerce div.product{background:#fff;border:1px solid var(--nc-line);border-radius:22px;padding:24px;box-shadow:var(--nc-shadow-sm)}
+.woocommerce div.product .product_title{font-size:clamp(22px,3vw,32px);line-height:1.65;color:var(--nc-green);font-weight:900}
+.woocommerce div.product p.price,.woocommerce div.product span.price{color:var(--nc-orange);font-weight:900;font-size:22px}
+.woocommerce div.product .woocommerce-product-details__short-description,.woocommerce div.product .woocommerce-Tabs-panel{line-height:2;color:#31423a}
+.woocommerce .quantity .qty{border:1px solid var(--nc-line);border-radius:10px;padding:8px;font-family:inherit}
+.woocommerce div.product .woocommerce-tabs ul.tabs li{border-radius:12px 12px 0 0;background:#f1f4f1}
+.woocommerce div.product .woocommerce-tabs ul.tabs li.active{background:#fff}
+.woocommerce-cart table.cart,.woocommerce-checkout .shop_table{border-radius:16px;overflow:hidden}
+.woocommerce-cart table.cart td,.woocommerce-cart table.cart th,.woocommerce-checkout .shop_table td,.woocommerce-checkout .shop_table th{padding:12px}
+.woocommerce form .form-row input.input-text,.woocommerce form .form-row textarea,.woocommerce form .form-row select{border:1px solid var(--nc-line);border-radius:10px;padding:9px 12px;font-family:inherit;background:#fff}
+#add_payment_method #payment,.woocommerce-cart #payment,.woocommerce-checkout #payment{border-radius:16px;background:#f4f7f3}
+@media(max-width:920px){.nc-layout-shop{grid-template-columns:1fr}.nc-shop-sidebar{position:static}.woocommerce div.product{padding:16px}}
+.nc-seo-breadcrumb nav,.nc-seo-breadcrumb p{display:contents}
+.nc-seo-breadcrumb .separator{opacity:.45;margin-inline:2px}
+.nc-seo-breadcrumb .last{color:var(--nc-muted)}
+.nc-reading-progress{position:fixed;z-index:9998;top:0;right:0;left:0;height:4px;background:rgba(11,74,59,.12)}
+.nc-reading-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--nc-orange),var(--nc-green));transition:width .12s linear}
+.nc-backtotop{position:fixed;z-index:180;inset-inline-end:22px;bottom:22px;width:44px;height:44px;border:0;border-radius:50%;background:var(--nc-green);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.22);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:.2s ease}
+.nc-backtotop.is-visible{opacity:1;visibility:visible;transform:none}
+.nc-backtotop:hover{background:var(--nc-orange)}
+@media(max-width:640px){.nc-backtotop{inset-inline-end:14px;bottom:14px;width:40px;height:40px}}
+.nc-author-archive-profile{display:flex;align-items:center;gap:14px;max-width:640px;margin-top:18px;padding:14px;background:#f2f7f3;border:1px solid var(--nc-line);border-radius:16px;color:var(--nc-ink)}
+.nc-author-archive-profile img{border-radius:50%;border:3px solid #dce9e0}
+.nc-author-archive-profile p{margin:0;line-height:1.9;font-size:14px}

@@ -15,6 +15,12 @@ $current_order = isset($_GET['nc_order']) ? sanitize_key(wp_unslash($_GET['nc_or
                 <?php nc_breadcrumbs(); ?>
                 <?php the_archive_title('<h1 class="nc-archive-title">', '</h1>'); ?>
                 <?php the_archive_description('<div class="nc-archive-desc">', '</div>'); ?>
+                <?php if (is_author()) : ?>
+                    <div class="nc-author-archive-profile">
+                        <?php echo get_avatar(get_queried_object_id(), 72); ?>
+                        <p><?php echo esc_html(get_the_author_meta('description', get_queried_object_id()) ?: __('مطالب این نویسنده در مجله ناتیلوس کمپ استور.', 'natiluscamp')); ?></p>
+                    </div>
+                <?php endif; ?>
             </div>
             <div class="nc-archive-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="64" height="64"><path fill="currentColor" d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Zm2 2v11a1 1 0 0 0 1 1h11V7a1 1 0 0 0-1-1H6Zm2 3h8v2H8V9Zm0 4h8v2H8v-2Z"/></svg>

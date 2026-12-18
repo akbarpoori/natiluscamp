@@ -40,7 +40,10 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
         'nc_show_categorybar'=>[true,__('نمایش نوار دسته‌بندی زیر هدر','natiluscamp')],
         'nc_categorybar_dedupe_primary'=>[true,__('حذف دسته‌هایی که در منوی اصلی وجود دارند','natiluscamp')],
         'nc_show_home_store_cta'=>[true,__('نمایش دعوت به فروشگاه در صفحه اصلی','natiluscamp')],
+        'nc_show_shop_sidebar'=>[true,__('نمایش سایدبار در صفحات فروشگاه WooCommerce','natiluscamp')],
         'nc_show_front_content'=>[false,__('نمایش محتوای صفحه اصلی استاتیک بعد از بخش‌های مجله','natiluscamp')],
+        'nc_show_breadcrumbs'=>[true,__('نمایش breadcrumbs در صفحات داخلی','natiluscamp')],
+        'nc_show_backtotop'=>[true,__('نمایش دکمه بازگشت به بالا','natiluscamp')],
     ] as $id=>[$default,$label]) {
         $wp_customize->add_setting($id,['default'=>$default,'sanitize_callback'=>'nc_sanitize_checkbox']);
         $wp_customize->add_control($id,['section'=>'nc_layout','label'=>$label,'type'=>'checkbox']);
@@ -100,6 +103,7 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
         'nc_show_related_posts'=>[true,__('نمایش نوشته‌های مرتبط','natiluscamp')],
         'nc_show_post_nav'=>[true,__('نمایش نوشته قبلی/بعدی','natiluscamp')],
         'nc_show_reading_time'=>[true,__('نمایش زمان مطالعه','natiluscamp')],
+        'nc_show_reading_progress'=>[true,__('نمایش نوار پیشرفت مطالعه','natiluscamp')],
         'nc_auto_kic_products'=>[true,__('نمایش خودکار محصولات مرتبط Natilus بعد از محتوا (اگر داخل متن نباشد)','natiluscamp')],
     ] as $id=>[$default,$label]) {
         $wp_customize->add_setting($id,['default'=>$default,'sanitize_callback'=>'nc_sanitize_checkbox']);

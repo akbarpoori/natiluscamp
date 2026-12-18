@@ -24,8 +24,26 @@ if (!function_exists('nc_show_sidebar')) {
 if (!function_exists('nc_breadcrumbs')) {
     function nc_breadcrumbs(): void
     {
-        if (is_front_page()) {
+        if (is_front_page() || !get_theme_mod('nc_show_breadcrumbs', true)) {
             return;
+        }
+        if (function_exists('rank_math_the_breadcrumbs')) {
+            ob_start();
+            rank_math_the_breadcrumbs();
+            $nc_rank_math_crumbs = trim((string) ob_get_clean());
+            if ('' !== $nc_rank_math_crumbs) {
+                echo '<div class="nc-breadcrumb nc-seo-breadcrumb" aria-label="' . esc_attr__('مسیر صفحه', 'natiluscamp') . '">' . $nc_rank_math_crumbs . '</div>';
+                return;
+            }
+        }
+        if (function_exists('yoast_breadcrumb')) {
+            ob_start();
+            yoast_breadcrumb('<div class="nc-breadcrumb nc-seo-breadcrumb" aria-label="' . esc_attr__('مسیر صفحه', 'natiluscamp') . '">', '</div>');
+            $nc_yoast_crumbs = trim((string) ob_get_clean());
+            if ('' !== $nc_yoast_crumbs) {
+                echo $nc_yoast_crumbs;
+                return;
+            }
         }
         echo '<nav class="nc-breadcrumb" aria-label="' . esc_attr__('مسیر صفحه', 'natiluscamp') . '">';
         echo '<a href="' . esc_url(home_url('/')) . '">' . esc_html__('صفحه اصلی', 'natiluscamp') . '</a>';
@@ -55,6 +73,14 @@ if (!function_exists('nc_magazine_url')) {
     {
         $posts_page = (int) get_option('page_for_posts');
         return $posts_page ? (string) get_permalink($posts_page) : home_url('/');
+    }
+}
+
+if (!function_exists('nc_routes_archive_url')) {
+    function nc_routes_archive_url(): string
+    {
+        $archive = post_type_exists('route') ? get_post_type_archive_link('route') : false;
+        return $archive ? (string) $archive : home_url('/route/');
     }
 }
 

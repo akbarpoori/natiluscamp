@@ -4,7 +4,7 @@
 @font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-800.woff2") format("woff2"),url("../fonts/vazirmatn-800.ttf") format("truetype");font-weight:800;font-style:normal;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url("../fonts/vazirmatn-900.woff2") format("woff2"),url("../fonts/vazirmatn-900.ttf") format("truetype");font-weight:900;font-style:normal;font-display:swap}
 
-/* Natilus Camp — خوانا، سبک و راست‌چین برای مجله فروشگاه کمپ */
+/* Natilus Camp — خوانا، سبک و راست‌چین برای مجله ناتیلوس کمپ */
 :root{
   --nc-green:#0b4a3b;
   --nc-green-2:#176b55;
@@ -87,11 +87,6 @@ svg{fill:currentColor}
   display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
 }
 .nc-search-toggle svg{width:21px;height:21px}
-.nc-shop-link{
-  display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 17px;
-  background:var(--nc-green);color:#fff;border-radius:12px;font-weight:750;
-}
-.nc-shop-link:hover{background:var(--nc-orange);color:#fff}
 .nc-nav-toggle{display:none;flex-direction:column;gap:4px}
 .nc-toggle-bar{width:20px;height:2px;background:currentColor;border-radius:99px}
 .nc-header-search{border-top:1px solid var(--nc-line);padding:16px 22px;background:#fff}
@@ -296,8 +291,6 @@ textarea{width:100%}
 .nc-footer-grid{max-width:var(--nc-container);margin:auto;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:34px}
 .nc-footer-brand p{color:#b8c8bf;max-width:390px}
 .nc-logo-footer{color:#fff}
-.nc-footer-shop{display:inline-flex;margin-top:12px;padding:10px 16px;border-radius:11px;background:var(--nc-orange);color:#fff;font-weight:800}
-.nc-footer-shop:hover{background:#fff;color:var(--nc-green)}
 .nc-footer-col h2,.nc-footer-col .nc-widget-title{font-size:17px;color:#fff;margin:0 0 15px;font-weight:850}
 .nc-footer-menu,.nc-footer-links{list-style:none;padding:0;margin:0}
 .nc-footer-menu li+li,.nc-footer-links li+li{margin-top:9px}
@@ -363,8 +356,7 @@ body:not(.nc-outdoor-single) .ior-main{
   .nc-menu{display:block}
   .nc-menu a{padding:12px 10px}
   .nc-menu .sub-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding:0 14px 0 0}
-  .nc-shop-link{display:none}
-  .nc-main{padding:24px 15px 46px}
+    .nc-main{padding:24px 15px 46px}
   .nc-layout,.nc-layout-single{display:block}
   .nc-sidebar{position:static;margin-top:30px}
   .nc-hero{padding:34px 22px;border-radius:22px}
@@ -408,8 +400,6 @@ body:not(.nc-outdoor-single) .ior-main{
 .nc-header-actions{gap:10px}
 .nc-icon-btn{width:43px;height:43px;border:0;border-radius:12px;background:rgba(255,255,255,.09);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .nc-icon-btn:hover{background:var(--nc-orange)}
-.nc-shop-link{background:var(--nc-orange);border-radius:12px;min-height:43px;box-shadow:0 7px 18px rgba(232,82,45,.28)}
-.nc-shop-link:hover{background:#fff;color:var(--nc-green)}
 .nc-menu-toggle{display:none;width:43px;height:43px;border:0;border-radius:12px;background:rgba(255,255,255,.09);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .nc-menu-toggle span{width:20px;height:2px;background:#fff;border-radius:99px}
 .nc-categorybar{background:var(--nc-header-2);border-top:1px solid rgba(255,255,255,.08);overflow-x:auto;scrollbar-width:none}
@@ -445,7 +435,8 @@ body:not(.nc-outdoor-single) .ior-main{
 .nc-section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 18px;border-bottom:1px solid var(--nc-line);padding-bottom:10px}
 .nc-section-head h2{margin:0;color:var(--nc-ink);font-size:20px;font-weight:900;display:flex;align-items:center;gap:10px}
 .nc-section-head h2:before{content:"";width:4px;height:24px;border-radius:99px;background:var(--nc-orange)}
-.nc-section-head>a{font-size:13px;font-weight:800;color:var(--nc-muted)}
+.nc-section-head>a,.nc-section-links a{font-size:13px;font-weight:800;color:var(--nc-muted)}
+.nc-section-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .nc-editor-picks{margin-bottom:42px}
 .nc-carousel-actions{display:flex;gap:6px}
 .nc-carousel-actions button{width:34px;height:34px;border:1px solid var(--nc-line);background:#fff;border-radius:50%;font-size:24px;line-height:1;color:var(--nc-green);cursor:pointer}
@@ -521,8 +512,7 @@ body:not(.nc-outdoor-single) .ior-main{
   .nc-container{padding-inline:15px}
   .nc-magazine-home{padding-top:16px}
   .nc-brand-main{font-size:21px}
-  .nc-shop-link{display:none}
-  .nc-hero-mosaic{display:flex;overflow-x:auto;gap:10px;padding-bottom:8px;scroll-snap-type:x mandatory}
+    .nc-hero-mosaic{display:flex;overflow-x:auto;gap:10px;padding-bottom:8px;scroll-snap-type:x mandatory}
   .nc-overlay-card{flex:0 0 82%;height:250px;scroll-snap-align:start}
   .nc-overlay-large .nc-overlay-title,.nc-overlay-small .nc-overlay-title{font-size:16px}
   .nc-video-section{padding:30px 0}
@@ -569,7 +559,7 @@ body{font-size:var(--nc-body-size,16px)}
 .nc-outdoor-routes-strip{margin-top:20px}
 .nc-outdoor-routes-strip .ior-routes-shortcode{margin-top:0}
 .nc-routes-hub .nc-section-head,.nc-video-archive .nc-section-head{margin-top:30px}
-.nc-route-finder-panel,.nc-routes-map-panel,.nc-routes-list-panel,.nc-routes-products-panel,.nc-shop-guide-products{background:#fff;border:1px solid var(--nc-line);border-radius:22px;padding:22px;margin-top:26px;box-shadow:var(--nc-shadow-sm)}
+.nc-route-finder-panel,.nc-routes-map-panel,.nc-routes-list-panel,.nc-routes-products-panel,.nc-guide-products{background:#fff;border:1px solid var(--nc-line);border-radius:22px;padding:22px;margin-top:26px;box-shadow:var(--nc-shadow-sm)}
 .nc-routes-map-panel .ior-map-embed{background:#f8faf6;border-radius:16px;padding:14px}
 .nc-page-intro{max-width:860px;margin:0 auto 28px;color:#32443c}
 .nc-front-page-content{margin-bottom:36px}
@@ -593,8 +583,8 @@ body{font-size:var(--nc-body-size,16px)}
 .nc-video-card .nc-card-media{position:relative}
 .nc-play-badge{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(11,74,59,.88);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;padding-inline-start:4px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
 .nc-video-hero .nc-archive-icon{color:#b7d0c2}
-.nc-shop-guide-header{text-align:center}
-.nc-shop-guide .nc-entry-content{margin-inline:auto}
+.nc-guide-header{text-align:center}
+.nc-guide-template .nc-entry-content{margin-inline:auto}
 .nc-social-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .nc-social-links a{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.18);color:#dce8e1;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:750}
 .nc-social-links a:hover{background:rgba(255,255,255,.1);color:#fff}
@@ -664,28 +654,15 @@ body{font-size:var(--nc-body-size,16px)}
 .nc-category-card strong{color:#ffd7ca;font-size:12px}
 .nc-category-card small{color:#c9d8d0;line-height:1.8}
 .nc-category-card:hover{transform:translateY(-2px);box-shadow:var(--nc-shadow);color:#fff}
-.nc-store-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;background:radial-gradient(circle at 12% 20%,rgba(232,82,45,.18),transparent 30%),linear-gradient(135deg,#123c30,#081b15);color:#fff;border-radius:24px;padding:30px;box-shadow:var(--nc-shadow)}
-.nc-store-cta h2{margin:8px 0 8px;color:#fff;font-size:24px;font-weight:900}
-.nc-store-cta p{margin:0;color:#d7e4dc;line-height:1.9}
-.nc-store-cta .nc-btn{flex:0 0 auto}
+.nc-editorial-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;background:radial-gradient(circle at 12% 20%,rgba(232,82,45,.18),transparent 30%),linear-gradient(135deg,#123c30,#081b15);color:#fff;border-radius:24px;padding:30px;box-shadow:var(--nc-shadow)}
+.nc-editorial-cta h2{margin:8px 0 8px;color:#fff;font-size:24px;font-weight:900}
+.nc-editorial-cta p{margin:0;color:#d7e4dc;line-height:1.9}
+.nc-editorial-cta .nc-btn{flex:0 0 auto}
 .nc-el-route-finder>.ior-route-finder,.nc-el-route-finder .ior-finder-wrap,.nc-el-route-finder>div:first-child{background:#fff;border:1px solid var(--nc-line);border-radius:20px;padding:18px}
 .nc-el-picks{margin-inline:-2px}
+@media(max-width:920px){.nc-category-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.nc-category-cards{grid-template-columns:1fr}.nc-editorial-cta{align-items:flex-start;flex-direction:column;padding:22px}}
 
-/* WooCommerce compatibility when the store/catalog is embedded in this install */
-.woocommerce ul.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0;padding:0}
-.woocommerce ul.products li.product{float:none;width:auto;margin:0;background:#fff;border:1px solid var(--nc-line);border-radius:18px;overflow:hidden;padding:0 0 14px;box-shadow:var(--nc-shadow-sm)}
-.woocommerce ul.products li.product img{margin:0;width:100%;aspect-ratio:4/3;object-fit:cover}
-.woocommerce ul.products li.product .woocommerce-loop-product__title,.woocommerce ul.products li.product .price,.woocommerce ul.products li.product .button{margin-inline:14px}
-.woocommerce ul.products li.product .woocommerce-loop-product__title{font-size:15px;line-height:1.8;color:var(--nc-ink)}
-.woocommerce ul.products li.product .price{color:var(--nc-green);font-weight:900}
-.woocommerce .button,.woocommerce button.button,.woocommerce a.button,.woocommerce input.button{border-radius:999px;background:var(--nc-green);color:#fff;font-weight:800}
-.woocommerce .button:hover,.woocommerce button.button:hover,.woocommerce a.button:hover,.woocommerce input.button:hover{background:var(--nc-orange);color:#fff}
-.woocommerce .woocommerce-pagination ul{border:0}
-.woocommerce .woocommerce-pagination ul li a,.woocommerce .woocommerce-pagination ul li span{border:1px solid var(--nc-line);border-radius:10px;color:var(--nc-green)}
-.woocommerce .woocommerce-pagination ul li span.current,.woocommerce .woocommerce-pagination ul li a:hover{background:var(--nc-green);color:#fff;border-color:var(--nc-green)}
-
-@media(max-width:920px){.nc-category-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.woocommerce ul.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.nc-category-cards,.woocommerce ul.products{grid-template-columns:1fr}.nc-store-cta{align-items:flex-start;flex-direction:column;padding:22px}}
 .nc-reelshive-wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;align-items:center;gap:44px}
 .nc-reelshive-copy h2{color:#fff;font-size:30px;margin:8px 0 10px}
 .nc-reelshive-copy p{color:#c5d6cc;line-height:2;max-width:520px}
@@ -697,23 +674,6 @@ body{font-size:var(--nc-body-size,16px)}
 .nc-page-reelshive{background:#0f241d;border-radius:24px;padding:30px;color:#fff}
 .nc-outdoor-home .nc-btn-ghost{color:var(--nc-green);border-color:#bdd0c5;background:#fff}
 .nc-outdoor-home .nc-btn-ghost:hover{background:var(--nc-green);color:#fff;border-color:var(--nc-green)}
-.nc-woocommerce-shell{padding-top:8px}
-.nc-layout-shop{grid-template-columns:minmax(0,1fr) 280px;max-width:var(--nc-container);margin:auto}
-.woocommerce .woocommerce-ordering,.woocommerce .woocommerce-result-count{margin-bottom:18px}
-.woocommerce .woocommerce-ordering select{border:1px solid var(--nc-line);border-radius:10px;background:#fff;padding:8px 12px;font-family:inherit}
-.woocommerce span.onsale{inset-inline-start:12px;inset-inline-end:auto;top:12px;min-width:0;min-height:0;border-radius:999px;background:var(--nc-orange);padding:4px 10px;font-size:12px;line-height:1.6}
-.woocommerce div.product{background:#fff;border:1px solid var(--nc-line);border-radius:22px;padding:24px;box-shadow:var(--nc-shadow-sm)}
-.woocommerce div.product .product_title{font-size:clamp(22px,3vw,32px);line-height:1.65;color:var(--nc-green);font-weight:900}
-.woocommerce div.product p.price,.woocommerce div.product span.price{color:var(--nc-orange);font-weight:900;font-size:22px}
-.woocommerce div.product .woocommerce-product-details__short-description,.woocommerce div.product .woocommerce-Tabs-panel{line-height:2;color:#31423a}
-.woocommerce .quantity .qty{border:1px solid var(--nc-line);border-radius:10px;padding:8px;font-family:inherit}
-.woocommerce div.product .woocommerce-tabs ul.tabs li{border-radius:12px 12px 0 0;background:#f1f4f1}
-.woocommerce div.product .woocommerce-tabs ul.tabs li.active{background:#fff}
-.woocommerce-cart table.cart,.woocommerce-checkout .shop_table{border-radius:16px;overflow:hidden}
-.woocommerce-cart table.cart td,.woocommerce-cart table.cart th,.woocommerce-checkout .shop_table td,.woocommerce-checkout .shop_table th{padding:12px}
-.woocommerce form .form-row input.input-text,.woocommerce form .form-row textarea,.woocommerce form .form-row select{border:1px solid var(--nc-line);border-radius:10px;padding:9px 12px;font-family:inherit;background:#fff}
-#add_payment_method #payment,.woocommerce-cart #payment,.woocommerce-checkout #payment{border-radius:16px;background:#f4f7f3}
-@media(max-width:920px){.nc-layout-shop{grid-template-columns:1fr}.nc-shop-sidebar{position:static}.woocommerce div.product{padding:16px}}
 .nc-seo-breadcrumb nav,.nc-seo-breadcrumb p{display:contents}
 .nc-seo-breadcrumb .separator{opacity:.45;margin-inline:2px}
 .nc-seo-breadcrumb .last{color:var(--nc-muted)}

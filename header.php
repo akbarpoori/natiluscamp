@@ -33,9 +33,6 @@
             <button class="nc-icon-btn nc-search-toggle" type="button" aria-expanded="false" aria-controls="nc-header-search" aria-label="<?php esc_attr_e('جستجو', 'natiluscamp'); ?>">
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="m21 19.6-5.8-5.8a7.5 7.5 0 1 0-1.4 1.4l5.8 5.8a1 1 0 0 0 1.4-1.4ZM4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0Z"/></svg>
             </button>
-            <?php if (get_theme_mod('nc_show_shop_cta', true)) : ?>
-                <a class="nc-shop-link" href="<?php echo esc_url(nc_store_url('shop/')); ?>"><?php esc_html_e('فروشگاه', 'natiluscamp'); ?></a>
-            <?php endif; ?>
             <button class="nc-menu-toggle" type="button" aria-expanded="false" aria-controls="nc-mobile-panel" aria-label="<?php esc_attr_e('باز کردن منو', 'natiluscamp'); ?>"><span></span><span></span><span></span></button>
         </div>
     </div>
@@ -84,7 +81,7 @@
         <nav aria-label="<?php esc_attr_e('منوی موبایل', 'natiluscamp'); ?>">
             <?php wp_nav_menu(['theme_location' => 'primary', 'container' => false, 'menu_class' => 'nc-mobile-menu', 'fallback_cb' => 'nc_fallback_menu', 'depth' => 2]); ?>
         </nav>
-        <a class="nc-btn nc-btn-primary" href="<?php echo esc_url(nc_store_url('shop/')); ?>"><?php esc_html_e('ورود به فروشگاه', 'natiluscamp'); ?></a>
+        <a class="nc-btn nc-btn-primary" href="<?php echo esc_url(nc_routes_archive_url()); ?>"><?php esc_html_e('مسیرها و نقاط ایران', 'natiluscamp'); ?></a>
     </div>
 </header>
 <div id="nc-content" class="nc-site-content">

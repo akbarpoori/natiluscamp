@@ -36,6 +36,77 @@ abstract class NC_Elementor_Base extends \Elementor\Widget_Base
     }
 }
 
+
+class NC_Elementor_Breadcrumbs extends NC_Elementor_Base
+{
+    public function get_name(): string { return 'nc_breadcrumbs'; }
+    public function get_title(): string { return __('Breadcrumbs ناتیلوس', 'natiluscamp'); }
+    public function get_icon(): string { return 'eicon-navigation-horizontal'; }
+
+    protected function register_controls(): void
+    {
+    }
+
+    protected function render(): void
+    {
+        nc_breadcrumbs();
+    }
+}
+
+class NC_Elementor_Post_Hero extends NC_Elementor_Base
+{
+    public function get_name(): string { return 'nc_post_hero'; }
+    public function get_title(): string { return __('هدر نوشته Natilus', 'natiluscamp'); }
+    public function get_icon(): string { return 'eicon-post-title'; }
+
+    protected function register_controls(): void
+    {
+        $this->start_controls_section('content', ['label' => __('نمایش', 'natiluscamp')]);
+        foreach ([
+            'show_breadcrumbs' => [__('نمایش breadcrumbs', 'natiluscamp'), 'yes'],
+            'show_meta' => [__('نمایش تاریخ، نویسنده و زمان مطالعه', 'natiluscamp'), 'yes'],
+            'show_image' => [__('نمایش تصویر شاخص', 'natiluscamp'), 'yes'],
+        ] as $key => [$label, $default]) {
+            $this->add_control($key, ['label' => $label, 'type' => \Elementor\Controls_Manager::SWITCHER, 'default' => $default]);
+        }
+        $this->end_controls_section();
+    }
+
+    protected function render(): void
+    {
+        $post_id = (int) get_the_ID();
+        if (!$post_id) {
+            echo '<p>' . esc_html__('این ویجت باید داخل قالب نوشته Elementor استفاده شود.', 'natiluscamp') . '</p>';
+            return;
+        }
+        $settings = $this->get_settings_for_display();
+        $kicker = function_exists('nc_kicker') ? nc_kicker($post_id) : '';
+        $subtitle = function_exists('nc_subtitle') ? nc_subtitle($post_id) : '';
+        echo '<header class="nc-single-header nc-el-post-hero">';
+        if ('yes' === ($settings['show_breadcrumbs'] ?? '')) {
+            nc_breadcrumbs();
+        }
+        if ('' !== $kicker) {
+            echo '<p class="nc-kicker-line" itemprop="alternativeHeadline">' . esc_html($kicker) . '</p>';
+        }
+        echo '<h1 class="nc-single-title" itemprop="headline">' . esc_html(get_the_title($post_id)) . '</h1>';
+        if ('' !== $subtitle) {
+            echo '<p class="nc-subtitle-line" itemprop="description">' . esc_html($subtitle) . '</p>';
+        }
+        if ('yes' === ($settings['show_meta'] ?? '')) {
+            echo '<div class="nc-entry-meta"><span>' . esc_html(get_the_date('', $post_id)) . '</span><span class="nc-meta-sep">•</span><span>' . esc_html(get_the_author_meta('display_name', (int) get_post_field('post_author', $post_id))) . '</span>';
+            if (get_theme_mod('nc_show_reading_time', true) && function_exists('nc_reading_time')) {
+                echo '<span class="nc-meta-sep">•</span><span>' . esc_html(number_format_i18n(nc_reading_time($post_id)) . ' ' . __('دقیقه مطالعه', 'natiluscamp')) . '</span>';
+            }
+            echo '</div>';
+        }
+        echo '</header>';
+        if ('yes' === ($settings['show_image'] ?? '') && has_post_thumbnail($post_id)) {
+            echo '<figure class="nc-featured-media nc-el-post-hero-image">' . get_the_post_thumbnail($post_id, 'nc-wide', ['itemprop' => 'image']) . '</figure>';
+        }
+    }
+}
+
 class NC_Elementor_Posts_Grid extends NC_Elementor_Base
 {
     public function get_name(): string { return 'nc_posts_grid'; }
@@ -68,7 +139,7 @@ class NC_Elementor_Posts_Grid extends NC_Elementor_Base
 class NC_Elementor_Iran_Map extends NC_Elementor_Base
 {
     public function get_name(): string { return 'nc_iran_map'; }
-    public function get_title(): string { return __('نقشه ایران‌اوت‌دور', 'natiluscamp'); }
+    public function get_title(): string { return __('نقشه مسیرها و نقاط ایران', 'natiluscamp'); }
     public function get_icon(): string { return 'eicon-google-maps'; }
 
     protected function register_controls(): void
@@ -210,17 +281,18 @@ class NC_Elementor_Category_Cards extends NC_Elementor_Base
     }
 }
 
-class NC_Elementor_Store_CTA extends NC_Elementor_Base
+class NC_Elementor_CTA_Box extends NC_Elementor_Base
 {
-    public function get_name(): string { return 'nc_store_cta'; }
-    public function get_title(): string { return __('دعوت به فروشگاه ناتیلوس', 'natiluscamp'); }
+    public function get_name(): string { return 'nc_cta_box'; }
+    public function get_title(): string { return __('باکس دعوت به مطالعه/اقدام', 'natiluscamp'); }
     public function get_icon(): string { return 'eicon-call-to-action'; }
 
     protected function register_controls(): void
     {
-        $this->section_title_control(__('تجهیزات درست برای مسیر درست', 'natiluscamp'));
-        $this->add_control('text', ['label' => __('متن', 'natiluscamp'), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => __('بعد از خواندن راهنما، مدل‌های مناسب را در فروشگاه ناتیلوس مقایسه و انتخاب کن.', 'natiluscamp')]);
-        $this->add_control('button', ['label' => __('متن دکمه', 'natiluscamp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __('مشاهده فروشگاه', 'natiluscamp')]);
+        $this->section_title_control(__('مسیر بعدی سفر را انتخاب کن', 'natiluscamp'));
+        $this->add_control('badge', ['label' => __('برچسب کوچک', 'natiluscamp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __('مسیرها و نقاط ایران', 'natiluscamp')]);
+        $this->add_control('text', ['label' => __('متن', 'natiluscamp'), 'type' => \Elementor\Controls_Manager::TEXTAREA, 'default' => __('با راهنماها، نقشه و تجربه‌های مسیر، مقصد بعدی‌ات را آگاهانه‌تر انتخاب کن.', 'natiluscamp')]);
+        $this->add_control('button', ['label' => __('متن دکمه', 'natiluscamp'), 'type' => \Elementor\Controls_Manager::TEXT, 'default' => __('مشاهده مسیرها', 'natiluscamp')]);
         $this->add_control('url', ['label' => __('آدرس دکمه', 'natiluscamp'), 'type' => \Elementor\Controls_Manager::URL, 'default' => ['url' => '']]);
         $this->end_controls_section();
     }
@@ -228,8 +300,8 @@ class NC_Elementor_Store_CTA extends NC_Elementor_Base
     protected function render(): void
     {
         $settings = $this->get_settings_for_display();
-        $url = !empty($settings['url']['url']) ? $settings['url']['url'] : nc_store_url('shop/');
-        echo '<section class="nc-store-cta"><div><span class="nc-section-badge">' . esc_html__('فروشگاه کمپ ناتیلوس', 'natiluscamp') . '</span><h2>' . esc_html($settings['title'] ?? '') . '</h2><p>' . esc_html($settings['text'] ?? '') . '</p></div><a class="nc-btn nc-btn-primary" href="' . esc_url($url) . '">' . esc_html($settings['button'] ?? __('مشاهده فروشگاه', 'natiluscamp')) . '</a></section>';
+        $url = !empty($settings['url']['url']) ? $settings['url']['url'] : nc_routes_archive_url();
+        echo '<section class="nc-editorial-cta"><div><span class="nc-section-badge">' . esc_html($settings['badge'] ?? '') . '</span><h2>' . esc_html($settings['title'] ?? '') . '</h2><p>' . esc_html($settings['text'] ?? '') . '</p></div><a class="nc-btn nc-btn-primary" href="' . esc_url($url) . '">' . esc_html($settings['button'] ?? __('مشاهده مسیرها', 'natiluscamp')) . '</a></section>';
     }
 }
 
@@ -272,7 +344,7 @@ class NC_Elementor_Reelshive_Gallery extends NC_Elementor_Base
 class NC_Elementor_Route_Finder extends NC_Elementor_Base
 {
     public function get_name(): string { return 'nc_route_finder'; }
-    public function get_title(): string { return __('مسیر‌یاب ایران‌اوت‌دور', 'natiluscamp'); }
+    public function get_title(): string { return __('مسیر‌یاب مسیرها و نقاط ایران', 'natiluscamp'); }
     public function get_icon(): string { return 'eicon-search'; }
 
     protected function register_controls(): void
@@ -294,7 +366,7 @@ class NC_Elementor_Route_Finder extends NC_Elementor_Base
 
 function nc_register_elementor_widgets($widgets_manager): void
 {
-    foreach ([NC_Elementor_Posts_Grid::class, NC_Elementor_Iran_Map::class, NC_Elementor_Natilus_Products::class, NC_Elementor_Video_Posts::class, NC_Elementor_Editor_Picks::class, NC_Elementor_Category_Cards::class, NC_Elementor_Store_CTA::class, NC_Elementor_Reelshive_Gallery::class, NC_Elementor_Route_Finder::class] as $class) {
+    foreach ([NC_Elementor_Breadcrumbs::class, NC_Elementor_Post_Hero::class, NC_Elementor_Posts_Grid::class, NC_Elementor_Iran_Map::class, NC_Elementor_Natilus_Products::class, NC_Elementor_Video_Posts::class, NC_Elementor_Editor_Picks::class, NC_Elementor_Category_Cards::class, NC_Elementor_CTA_Box::class, NC_Elementor_Reelshive_Gallery::class, NC_Elementor_Route_Finder::class] as $class) {
         if (method_exists($widgets_manager, 'register')) {
             $widgets_manager->register(new $class());
         } else {

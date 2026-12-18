@@ -23,7 +23,7 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
     $wp_customize->add_section('nc_colors', ['title' => __('رنگ و هویت بصری', 'natiluscamp'), 'panel' => 'nc_magazine']);
     $colors = [
         'nc_color_primary' => ['#0b4a3b', __('رنگ اصلی', 'natiluscamp')],
-        'nc_color_accent' => ['#e8522d', __('رنگ تاکید/فروشگاه', 'natiluscamp')],
+        'nc_color_accent' => ['#e8522d', __('رنگ تاکید', 'natiluscamp')],
         'nc_color_header' => ['#202724', __('پس‌زمینه هدر', 'natiluscamp')],
         'nc_color_bg' => ['#f5f6f2', __('پس‌زمینه سایت', 'natiluscamp')],
         'nc_color_text' => ['#17231f', __('رنگ متن', 'natiluscamp')],
@@ -43,11 +43,8 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
         'nc_show_featured'=>[true,__('نمایش منتخب سردبیر','natiluscamp')],
         'nc_show_videos'=>[true,__('نمایش بخش ویدئوها','natiluscamp')],
         'nc_show_sidebar'=>[true,__('نمایش سایدبار صفحه اصلی','natiluscamp')],
-        'nc_show_shop_cta'=>[true,__('نمایش دکمه فروشگاه','natiluscamp')],
         'nc_show_categorybar'=>[true,__('نمایش نوار دسته‌بندی زیر هدر','natiluscamp')],
         'nc_categorybar_dedupe_primary'=>[true,__('حذف دسته‌هایی که در منوی اصلی وجود دارند','natiluscamp')],
-        'nc_show_home_store_cta'=>[true,__('نمایش دعوت به فروشگاه در صفحه اصلی','natiluscamp')],
-        'nc_show_shop_sidebar'=>[true,__('نمایش سایدبار در صفحات فروشگاه WooCommerce','natiluscamp')],
         'nc_show_front_content'=>[false,__('نمایش محتوای صفحه اصلی استاتیک بعد از بخش‌های مجله','natiluscamp')],
         'nc_show_breadcrumbs'=>[true,__('نمایش breadcrumbs در صفحات داخلی','natiluscamp')],
         'nc_show_backtotop'=>[true,__('نمایش دکمه بازگشت به بالا','natiluscamp')],
@@ -78,23 +75,22 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
         $wp_customize->add_control($id,['section'=>'nc_content','label'=>$label,'type'=>'checkbox']);
     }
 
-    $wp_customize->add_section('nc_commerce', ['title' => __('فروشگاه و فوتر', 'natiluscamp'), 'panel' => 'nc_magazine']);
-    $wp_customize->add_setting('nc_shop_url', ['default'=>'','sanitize_callback'=>'esc_url_raw']);
-    $wp_customize->add_control('nc_shop_url', ['section'=>'nc_commerce','label'=>__('آدرس سفارشی فروشگاه','natiluscamp'),'description'=>__('اگر خالی باشد، ریشه اصلی سایت استفاده می‌شود.','natiluscamp'),'type'=>'url']);
+    $wp_customize->add_section('nc_commerce', ['title' => __('پیوندها و فوتر', 'natiluscamp'), 'panel' => 'nc_magazine']);
     $wp_customize->add_setting('nc_footer_text', ['default'=>'','sanitize_callback'=>'sanitize_text_field']);
     $wp_customize->add_control('nc_footer_text', ['section'=>'nc_commerce','label'=>__('متن سفارشی کپی‌رایت','natiluscamp'),'type'=>'text']);
 
-    $wp_customize->add_section('nc_outdoor_home', ['title' => __('نقشه ایران و ایران‌اوت‌دور', 'natiluscamp'), 'panel' => 'nc_magazine']);
+    $wp_customize->add_section('nc_outdoor_home', ['title' => __('مسیرها و نقاط ایران', 'natiluscamp'), 'panel' => 'nc_magazine']);
     $wp_customize->add_setting('nc_show_outdoor_home', ['default'=>true,'sanitize_callback'=>'nc_sanitize_checkbox']);
     $wp_customize->add_control('nc_show_outdoor_home', ['section'=>'nc_outdoor_home','label'=>__('نمایش بخش نقشه و مسیرها در صفحه اصلی','natiluscamp'),'type'=>'checkbox']);
-    $wp_customize->add_setting('nc_outdoor_title', ['default'=>__('مسیر بعدی سفر را روی نقشه ایران پیدا کن','natiluscamp'),'sanitize_callback'=>'sanitize_text_field']);
+    $wp_customize->add_setting('nc_outdoor_title', ['default'=>__('مسیرها و نقاط ایران را روی نقشه پیدا کن','natiluscamp'),'sanitize_callback'=>'sanitize_text_field']);
     $wp_customize->add_control('nc_outdoor_title', ['section'=>'nc_outdoor_home','label'=>__('عنوان بخش نقشه','natiluscamp'),'type'=>'text']);
-    $wp_customize->add_setting('nc_outdoor_subtitle', ['default'=>__('با نقشه تعاملی ایران‌اوت‌دور، مسیر و نقطه کمپ مناسب فصل، استان و سطح سختی را سریع‌تر انتخاب کن.','natiluscamp'),'sanitize_callback'=>'sanitize_textarea_field']);
+    $wp_customize->add_setting('nc_outdoor_subtitle', ['default'=>__('روی نقشه تعاملی، مسیر و نقطه کمپ مناسب فصل، استان و سطح سختی را سریع‌تر پیدا کن.','natiluscamp'),'sanitize_callback'=>'sanitize_textarea_field']);
     $wp_customize->add_control('nc_outdoor_subtitle', ['section'=>'nc_outdoor_home','label'=>__('توضیح بخش نقشه','natiluscamp'),'type'=>'textarea']);
     foreach ([
         'nc_outdoor_show_routes'=>[true,__('نمایش آخرین مسیرها زیر نقشه','natiluscamp')],
         'nc_outdoor_show_finder'=>[true,__('نمایش دکمه مسیر‌یاب هوشمند','natiluscamp')],
         'nc_outdoor_show_counts'=>[true,__('نمایش تعداد مسیر روی استان‌ها','natiluscamp')],
+        'nc_outdoor_show_spots'=>[true,__('نمایش دکمه نقاط طبیعی و کمپ','natiluscamp')],
     ] as $id=>[$default,$label]) {
         $wp_customize->add_setting($id,['default'=>$default,'sanitize_callback'=>'nc_sanitize_checkbox']);
         $wp_customize->add_control($id,['section'=>'nc_outdoor_home','label'=>$label,'type'=>'checkbox']);

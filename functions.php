@@ -7,7 +7,7 @@
 
 defined('ABSPATH') || exit;
 
-define('NC_VERSION', '0.5.0');
+define('NC_VERSION', '0.6.0');
 define('NC_DIR', get_template_directory());
 define('NC_URI', get_template_directory_uri());
 
@@ -42,10 +42,6 @@ add_action('after_setup_theme', static function (): void {
         'header-text' => false,
     ]);
     add_theme_support('post-formats', ['video', 'gallery']);
-    add_theme_support('woocommerce');
-    add_theme_support('wc-product-gallery-zoom');
-    add_theme_support('wc-product-gallery-lightbox');
-    add_theme_support('wc-product-gallery-slider');
     add_theme_support('html5', [
         'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets',
     ]);
@@ -110,7 +106,7 @@ add_action('widgets_init', static function (): void {
     register_sidebar(array_merge($widget_args, [
         'name'        => __('ناحیه نقشه و مسیرهای صفحه اصلی', 'natiluscamp'),
         'id'          => 'home-outdoor',
-        'description' => __('ابزارک‌های نقشه ایران، مسیرها و محصولات ایران‌اوت‌دور در صفحه اصلی', 'natiluscamp'),
+        'description' => __('ابزارک‌های نقشه ایران، مسیرها و نقاط طبیعی در صفحه اصلی', 'natiluscamp'),
     ]));
 
     register_sidebar(array_merge($widget_args, [
@@ -123,12 +119,6 @@ add_action('widgets_init', static function (): void {
         'name'        => __('سایدبار وبلاگ', 'natiluscamp'),
         'id'          => 'blog-sidebar',
         'description' => __('ابزارک‌های کنار نوشته‌ها و آرشیو وبلاگ', 'natiluscamp'),
-    ]));
-
-    register_sidebar(array_merge($widget_args, [
-        'name'        => __('سایدبار فروشگاه', 'natiluscamp'),
-        'id'          => 'shop-sidebar',
-        'description' => __('ابزارک‌های کنار صفحات WooCommerce؛ مناسب فیلتر قیمت، دسته محصولات و جستجو', 'natiluscamp'),
     ]));
 
     foreach ([1, 2, 3] as $footer_col) {

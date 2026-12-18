@@ -14,7 +14,6 @@
                 <span class="nc-brand-sub"><?php esc_html_e('CAMP MAG', 'natiluscamp'); ?></span>
             </a>
             <p><?php esc_html_e('راهنمای خرید، تجربه مسیر و انتخاب درست تجهیزات طبیعت‌گردی؛ محتوای کاربردی برای سفرهای مطمئن‌تر.', 'natiluscamp'); ?></p>
-            <a class="nc-footer-shop" href="<?php echo esc_url(nc_store_url('shop/')); ?>"><?php esc_html_e('ورود به فروشگاه ناتیلوس', 'natiluscamp'); ?></a>
 
             <?php $social_links = nc_social_links(); ?>
             <?php if (!empty($social_links)) : ?>
@@ -34,8 +33,8 @@
                 <h2><?php esc_html_e('دسترسی سریع', 'natiluscamp'); ?></h2>
                 <a href="<?php echo esc_url(nc_magazine_url()); ?>"><?php esc_html_e('مجله', 'natiluscamp'); ?></a>
                 <a href="<?php echo esc_url(nc_routes_archive_url()); ?>"><?php esc_html_e('مسیرها', 'natiluscamp'); ?></a>
+                <a href="<?php echo esc_url(nc_spots_archive_url()); ?>"><?php esc_html_e('نقاط طبیعی و کمپ', 'natiluscamp'); ?></a>
                 <a href="<?php echo esc_url(nc_guide_category_url()); ?>"><?php esc_html_e('آموزش و راهنما', 'natiluscamp'); ?></a>
-                <a href="<?php echo esc_url(nc_store_url('shop/')); ?>"><?php esc_html_e('فروشگاه', 'natiluscamp'); ?></a>
             </nav>
             <section class="nc-footer-links">
                 <h2><?php esc_html_e('موضوعات', 'natiluscamp'); ?></h2>

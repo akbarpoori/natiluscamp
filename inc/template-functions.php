@@ -84,16 +84,11 @@ if (!function_exists('nc_routes_archive_url')) {
     }
 }
 
-if (!function_exists('nc_store_url')) {
-    function nc_store_url(string $path = ''): string
+if (!function_exists('nc_spots_archive_url')) {
+    function nc_spots_archive_url(): string
     {
-        $custom = function_exists('get_theme_mod') ? trim((string) get_theme_mod('nc_shop_url', '')) : '';
-        if ('' !== $custom && in_array(trim($path, '/'), ['', 'shop'], true)) {
-            return esc_url_raw($custom);
-        }
-        $base = $custom !== '' ? $custom : preg_replace('#/mag/?$#', '/', home_url('/'));
-        $base = apply_filters('nc_store_base_url', $base);
-        return esc_url_raw(rtrim((string) $base, '/') . '/' . ltrim($path, '/'));
+        $archive = post_type_exists('spot') ? get_post_type_archive_link('spot') : false;
+        return $archive ? (string) $archive : home_url('/spot/');
     }
 }
 
@@ -117,18 +112,12 @@ if (!function_exists('nc_fallback_menu')) {
         echo '<ul class="nc-menu">';
         echo '<li><a href="' . esc_url(nc_magazine_url()) . '">' . esc_html__('مجله', 'natiluscamp') . '</a></li>';
         echo '<li><a href="' . esc_url(nc_guide_category_url()) . '">' . esc_html__('آموزش و راهنما', 'natiluscamp') . '</a></li>';
-        echo '<li><a href="' . esc_url(nc_store_url('shop/')) . '">' . esc_html__('فروشگاه', 'natiluscamp') . '</a></li>';
+        echo '<li><a href="' . esc_url(nc_routes_archive_url()) . '">' . esc_html__('مسیرها و نقاط ایران', 'natiluscamp') . '</a></li>';
         echo '</ul>';
     }
 }
 
 
-if (!function_exists('nc_store_cta')) {
-    function nc_store_cta(): void
-    {
-        echo '<section class="nc-store-cta nc-container"><div><span class="nc-section-badge">' . esc_html__('فروشگاه کمپ ناتیلوس', 'natiluscamp') . '</span><h2>' . esc_html__('تجهیزات درست برای مسیر درست', 'natiluscamp') . '</h2><p>' . esc_html__('بعد از خواندن راهنما و انتخاب مسیر، مدل‌های مناسب را در فروشگاه ناتیلوس مقایسه و انتخاب کن.', 'natiluscamp') . '</p></div><a class="nc-btn nc-btn-primary" href="' . esc_url(nc_store_url('shop/')) . '">' . esc_html__('مشاهده فروشگاه', 'natiluscamp') . '</a></section>';
-    }
-}
 
 if (!function_exists('nc_fallback_sidebar_widgets')) {
     function nc_fallback_sidebar_widgets(): void
@@ -352,7 +341,7 @@ if (!function_exists('nc_fallback_schema')) {
                 [
                     '@type' => 'Organization',
                     '@id' => home_url('/#organization'),
-                    'url' => nc_store_url(),
+                    'url' => home_url('/'),
                     'name' => get_bloginfo('name'),
                     'sameAs' => $same_as,
                 ],

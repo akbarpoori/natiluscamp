@@ -15,10 +15,10 @@ add_action('init', static function (): void {
     register_block_style('core/group', ['name' => 'nc-highlight', 'label' => __('بخش برجسته سبز', 'natiluscamp')]);
     register_block_style('core/button', ['name' => 'nc-ghost', 'label' => __('دکمه خطی ناتیلوس', 'natiluscamp')]);
 
-    register_block_pattern('natiluscamp/shop-cta', [
-        'title' => __('فراخوان خرید تجهیزات', 'natiluscamp'),
+    register_block_pattern('natiluscamp/route-cta', [
+        'title' => __('فراخوان کشف مسیرها و نقاط ایران', 'natiluscamp'),
         'categories' => ['natiluscamp', 'call-to-action'],
-        'content' => '<!-- wp:group {"className":"is-style-nc-highlight nc-pattern-shop-cta","layout":{"type":"constrained"}} --><div class="wp-block-group is-style-nc-highlight nc-pattern-shop-cta"><!-- wp:heading {"level":3} --><h3>تجهیزات این سفر را کامل‌تر انتخاب کن</h3><!-- /wp:heading --><!-- wp:paragraph --><p>بر اساس فصل، وزن کوله و نوع مسیر، تجهیزات مناسب کمپینگ را از فروشگاه ناتیلوس انتخاب کن.</p><!-- /wp:paragraph --><!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"is-style-fill"} --><div class="wp-block-button is-style-fill"><a class="wp-block-button__link" href="/shop/">مشاهده تجهیزات</a></div><!-- /wp:button --></div><!-- /wp:buttons --></div><!-- /wp:group -->',
+        'content' => '<!-- wp:group {"className":"is-style-nc-highlight nc-pattern-route-cta","layout":{"type":"constrained"}} --><div class="wp-block-group is-style-nc-highlight nc-pattern-route-cta"><!-- wp:heading {"level":3} --><h3>مسیر یا نقطه کمپ بعدی‌ات را پیدا کن</h3><!-- /wp:heading --><!-- wp:paragraph --><p>بر اساس فصل، استان، سطح سختی و نوع تجربه‌ای که می‌خواهی، مسیرهای ایران را مرور کن.</p><!-- /wp:paragraph --><!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"is-style-fill"} --><div class="wp-block-button is-style-fill"><a class="wp-block-button__link" href="/route/">مشاهده مسیرها</a></div><!-- /wp:button --></div><!-- /wp:buttons --></div><!-- /wp:group -->',
     ]);
 
     register_block_pattern('natiluscamp/guide-note', [

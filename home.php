@@ -40,11 +40,14 @@ $video_posts = nc_get_video_posts(6);
         <section class="nc-outdoor-home nc-container" aria-label="<?php esc_attr_e('نقشه مسیرهای ایران', 'natiluscamp'); ?>">
             <div class="nc-outdoor-panel">
                 <div class="nc-outdoor-copy">
-                    <span class="nc-section-badge"><?php esc_html_e('ایران‌اوت‌دور', 'natiluscamp'); ?></span>
-                    <h2><?php echo esc_html(get_theme_mod('nc_outdoor_title', __('مسیر بعدی سفر را روی نقشه ایران پیدا کن', 'natiluscamp'))); ?></h2>
-                    <p><?php echo esc_html(get_theme_mod('nc_outdoor_subtitle', __('با نقشه تعاملی ایران‌اوت‌دور، مسیر و نقطه کمپ مناسب فصل، استان و سطح سختی را سریع‌تر انتخاب کن.', 'natiluscamp'))); ?></p>
+                    <span class="nc-section-badge"><?php esc_html_e('مسیرها و نقاط ایران', 'natiluscamp'); ?></span>
+                    <h2><?php echo esc_html(get_theme_mod('nc_outdoor_title', __('مسیرها و نقاط ایران را روی نقشه پیدا کن', 'natiluscamp'))); ?></h2>
+                    <p><?php echo esc_html(get_theme_mod('nc_outdoor_subtitle', __('روی نقشه تعاملی، مسیر و نقطه کمپ مناسب فصل، استان و سطح سختی را سریع‌تر پیدا کن.', 'natiluscamp'))); ?></p>
                     <div class="nc-outdoor-actions">
                         <a class="nc-btn nc-btn-primary" href="<?php echo esc_url(nc_routes_archive_url()); ?>"><?php esc_html_e('همه مسیرها', 'natiluscamp'); ?></a>
+                        <?php if (get_theme_mod('nc_outdoor_show_spots', true)) : ?>
+                            <a class="nc-btn nc-btn-ghost" href="<?php echo esc_url(nc_spots_archive_url()); ?>"><?php esc_html_e('نقاط طبیعی و کمپ', 'natiluscamp'); ?></a>
+                        <?php endif; ?>
                         <?php if (get_theme_mod('nc_outdoor_show_finder', true)) : ?>
                             <a class="nc-btn nc-btn-ghost" href="<?php echo esc_url(get_theme_mod('nc_outdoor_finder_url') ?: nc_routes_archive_url()); ?>"><?php esc_html_e('مسیر‌یاب هوشمند', 'natiluscamp'); ?></a>
                         <?php endif; ?>
@@ -66,8 +69,6 @@ $video_posts = nc_get_video_posts(6);
     <?php if (get_theme_mod('nc_show_videos', true)) : ?>
         <?php nc_render_home_videos($video_posts); ?>
     <?php endif; ?>
-
-    <?php if (get_theme_mod('nc_show_home_store_cta', true)) nc_store_cta(); ?>
 
     <div class="nc-container nc-home-main <?php echo esc_attr('sidebar-' . get_theme_mod('nc_sidebar_position', 'left')); ?>">
         <div class="nc-content-area">

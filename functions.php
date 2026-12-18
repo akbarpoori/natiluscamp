@@ -7,13 +7,18 @@
 
 defined('ABSPATH') || exit;
 
-define('NC_VERSION', '0.2.0');
+define('NC_VERSION', '0.3.0');
 define('NC_DIR', get_template_directory());
 define('NC_URI', get_template_directory_uri());
 
 require_once NC_DIR . '/inc/template-functions.php';
 require_once NC_DIR . '/inc/magazine.php';
 require_once NC_DIR . '/inc/customizer.php';
+require_once NC_DIR . '/inc/block-patterns.php';
+
+if (!isset($content_width)) {
+    $content_width = 790;
+}
 
 add_action('after_setup_theme', static function (): void {
     load_theme_textdomain('natiluscamp', NC_DIR . '/languages');
@@ -58,6 +63,24 @@ add_action('after_setup_theme', static function (): void {
     add_editor_style('assets/css/editor.css');
 });
 
+
+add_action('elementor/theme/register_locations', static function ($elementor_theme_manager): void {
+    if (method_exists($elementor_theme_manager, 'register_all_core_location')) {
+        $elementor_theme_manager->register_all_core_location();
+    }
+});
+
+add_action('elementor/elements/categories_registered', static function ($elements_manager): void {
+    $elements_manager->add_category('natiluscamp', ['title' => __('ناتیلوس کمپ', 'natiluscamp'), 'icon' => 'fa fa-mountain']);
+});
+
+add_action('elementor/widgets/register', static function ($widgets_manager): void {
+    require_once NC_DIR . '/inc/elementor-widgets.php';
+    if (function_exists('nc_register_elementor_widgets')) {
+        nc_register_elementor_widgets($widgets_manager);
+    }
+}, 20);
+
 add_action('widgets_init', static function (): void {
     $widget_args = [
         'before_widget' => '<section id="%1$s" class="nc-widget %2$s">',
@@ -76,6 +99,18 @@ add_action('widgets_init', static function (): void {
         'name'        => __('ناحیه ابزارک بخش ویدئوها', 'natiluscamp'),
         'id'          => 'video-sidebar',
         'description' => __('ابزارک‌های کنار بخش ویدئوهای صفحه اصلی', 'natiluscamp'),
+    ]));
+
+    register_sidebar(array_merge($widget_args, [
+        'name'        => __('ناحیه نقشه و مسیرهای صفحه اصلی', 'natiluscamp'),
+        'id'          => 'home-outdoor',
+        'description' => __('ابزارک‌های نقشه ایران، مسیرها و محصولات ایران‌اوت‌دور در صفحه اصلی', 'natiluscamp'),
+    ]));
+
+    register_sidebar(array_merge($widget_args, [
+        'name'        => __('بعد از محتوای نوشته', 'natiluscamp'),
+        'id'          => 'single-after-content',
+        'description' => __('ابزارک‌های انتهای نوشته؛ مناسب محصولات مرتبط Natilus یا مسیرهای مرتبط', 'natiluscamp'),
     ]));
 
     register_sidebar(array_merge($widget_args, [

@@ -17,3 +17,8 @@ h2{border-right:4px solid #e8522d;padding-right:14px}
 a{color:#0b4a3b}
 blockquote{border-right:4px solid #e8522d;background:#fff7f2;padding:18px 22px;margin-right:0}
 img{border-radius:14px}
+.is-style-nc-card{border:1px solid #e4e9e2;border-radius:18px;padding:22px;box-shadow:0 4px 16px rgba(16,49,39,.06)}
+.is-style-nc-alert{background:#fff8f3;border:1px solid #f2d4c5;border-right:5px solid #e8522d;border-radius:16px;padding:18px 20px}
+.is-style-nc-highlight{background:linear-gradient(135deg,#0b4a3b,#176b55);color:#fff;border-radius:22px;padding:28px}
+.is-style-nc-highlight h1,.is-style-nc-highlight h2,.is-style-nc-highlight h3,.is-style-nc-highlight p{color:#fff}
+.wp-block-button.is-style-nc-ghost .wp-block-button__link{background:transparent;border:2px solid #0b4a3b;color:#0b4a3b}

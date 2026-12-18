@@ -15,6 +15,15 @@
             </a>
             <p><?php esc_html_e('راهنمای خرید، تجربه مسیر و انتخاب درست تجهیزات طبیعت‌گردی؛ محتوای کاربردی برای سفرهای مطمئن‌تر.', 'natiluscamp'); ?></p>
             <a class="nc-footer-shop" href="<?php echo esc_url(nc_store_url('shop/')); ?>"><?php esc_html_e('ورود به فروشگاه ناتیلوس', 'natiluscamp'); ?></a>
+
+            <?php $social_links = nc_social_links(); ?>
+            <?php if (!empty($social_links)) : ?>
+                <nav class="nc-social-links" aria-label="<?php esc_attr_e('شبکه‌های اجتماعی', 'natiluscamp'); ?>">
+                    <?php foreach ($social_links as $key => $social) : ?>
+                        <a class="nc-social-<?php echo esc_attr($key); ?>" href="<?php echo esc_url($social['url']); ?>" target="_blank" rel="noopener me"><?php echo esc_html($social['label']); ?></a>
+                    <?php endforeach; ?>
+                </nav>
+            <?php endif; ?>
         </section>
         <?php if (is_active_sidebar('footer-1') || is_active_sidebar('footer-2') || is_active_sidebar('footer-3')) : ?>
             <?php foreach ([1,2,3] as $i) : if (is_active_sidebar('footer-' . $i)) : ?>
@@ -23,7 +32,7 @@
         <?php else : ?>
             <nav class="nc-footer-links" aria-label="<?php esc_attr_e('دسترسی سریع', 'natiluscamp'); ?>">
                 <h2><?php esc_html_e('دسترسی سریع', 'natiluscamp'); ?></h2>
-                <a href="<?php echo esc_url(home_url('/mag/')); ?>"><?php esc_html_e('مجله', 'natiluscamp'); ?></a>
+                <a href="<?php echo esc_url(nc_magazine_url()); ?>"><?php esc_html_e('مجله', 'natiluscamp'); ?></a>
                 <a href="<?php echo esc_url(home_url('/route/')); ?>"><?php esc_html_e('مسیرها', 'natiluscamp'); ?></a>
                 <a href="<?php echo esc_url(nc_guide_category_url()); ?>"><?php esc_html_e('آموزش و راهنما', 'natiluscamp'); ?></a>
                 <a href="<?php echo esc_url(nc_store_url('shop/')); ?>"><?php esc_html_e('فروشگاه', 'natiluscamp'); ?></a>

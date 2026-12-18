@@ -551,3 +551,105 @@ body:not(.nc-outdoor-single) .ior-main{
 .nc-thumb-fallback:before{content:"";position:absolute;inset:auto 10% 0 10%;height:54%;background:linear-gradient(135deg,transparent 48%,rgba(255,255,255,.16) 49% 52%,transparent 53%),linear-gradient(45deg,transparent 48%,rgba(255,255,255,.12) 49% 52%,transparent 53%);clip-path:polygon(0 100%,28% 34%,43% 66%,58% 20%,100% 100%)}
 .nc-thumb-fallback:after{content:"NATILUS";position:absolute;right:14px;bottom:10px;color:rgba(255,255,255,.32);font:900 11px/1 Arial,sans-serif;letter-spacing:2px}
 .nc-card-media .nc-thumb-fallback{display:block;width:100%;height:100%}
+body{font-size:var(--nc-body-size,16px)}
+
+/* v0.3 — outdoor hub, richer single and template elements */
+.nc-section-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(232,82,45,.12);color:var(--nc-orange);border:1px solid rgba(232,82,45,.2);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:850}
+.nc-outdoor-home{margin:0 auto 46px}
+.nc-outdoor-panel{display:grid;grid-template-columns:330px minmax(0,1fr);gap:26px;align-items:stretch;background:linear-gradient(135deg,#fff,#f6f8f2);border:1px solid var(--nc-line);border-radius:24px;padding:22px;box-shadow:var(--nc-shadow-sm);overflow:hidden;position:relative}
+.nc-outdoor-panel:before{content:"";position:absolute;inset-inline-start:-80px;top:-110px;width:230px;height:230px;border:42px solid rgba(11,74,59,.055);border-radius:50%}
+.nc-outdoor-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;padding:10px 4px}
+.nc-outdoor-copy h2{font-size:clamp(22px,2.6vw,32px);line-height:1.65;color:var(--nc-green);font-weight:950;margin:14px 0 10px}
+.nc-outdoor-copy p{color:var(--nc-muted);line-height:2;margin:0 0 18px}
+.nc-outdoor-actions{display:flex;gap:10px;flex-wrap:wrap}
+.nc-outdoor-copy .nc-widget{margin-top:18px;width:100%}
+.nc-outdoor-map{min-width:0;position:relative;z-index:1}
+.nc-outdoor-map .ior-map-embed{height:100%;background:#fff;border:1px solid var(--nc-line);border-radius:18px;padding:16px;box-shadow:var(--nc-shadow-sm)}
+.nc-outdoor-map .ior-iran-map svg{width:100%;height:auto;max-height:440px}
+.nc-outdoor-routes-strip{margin-top:20px}
+.nc-outdoor-routes-strip .ior-routes-shortcode{margin-top:0}
+.nc-routes-hub .nc-section-head,.nc-video-archive .nc-section-head{margin-top:30px}
+.nc-route-finder-panel,.nc-routes-map-panel,.nc-routes-list-panel,.nc-routes-products-panel,.nc-shop-guide-products{background:#fff;border:1px solid var(--nc-line);border-radius:22px;padding:22px;margin-top:26px;box-shadow:var(--nc-shadow-sm)}
+.nc-routes-map-panel .ior-map-embed{background:#f8faf6;border-radius:16px;padding:14px}
+.nc-page-intro{max-width:860px;margin:0 auto 28px;color:#32443c}
+.nc-front-page-content{margin-bottom:36px}
+
+.nc-kicker-line{margin:0 0 7px;color:var(--nc-orange);font-size:15px;font-weight:850;line-height:1.8}
+.nc-subtitle-line{margin:10px 0 0;color:#53665d;font-size:18px;line-height:1.95;font-weight:500}
+.nc-share-box{max-width:var(--nc-reading);margin:30px auto 0;padding:14px 16px;background:#fff;border:1px solid var(--nc-line);border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:var(--nc-shadow-sm)}
+.nc-share-box strong{color:var(--nc-green)}
+.nc-share-box>div{display:flex;gap:8px;flex-wrap:wrap}
+.nc-share-link{border:1px solid var(--nc-line);background:#f8faf7;color:var(--nc-muted);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;cursor:pointer}
+.nc-share-link:hover,.nc-copy-link.is-copied{background:var(--nc-green);border-color:var(--nc-green);color:#fff}
+.nc-related-posts{margin-top:36px}
+.nc-related-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.nc-after-content-widgets{margin-top:30px}
+.nc-after-content-widgets .nc-widget{margin-bottom:18px}
+.nc-post-nav{max-width:var(--nc-reading);margin:28px auto 0;display:flex;justify-content:space-between;gap:12px}
+.nc-post-nav span{display:block}
+.nc-post-nav a{display:block;background:#fff;border:1px solid var(--nc-line);border-radius:14px;padding:12px 15px;font-weight:800;color:var(--nc-green);min-width:150px;text-align:center}
+.nc-post-nav a:hover{border-color:var(--nc-orange);color:var(--nc-orange)}
+.nc-layout-single .nc-share-box,.nc-layout-single .nc-post-nav,.nc-layout-single .nc-related-posts{max-width:none}
+.nc-video-card .nc-card-media{position:relative}
+.nc-play-badge{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(11,74,59,.88);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;padding-inline-start:4px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.nc-video-hero .nc-archive-icon{color:#b7d0c2}
+.nc-shop-guide-header{text-align:center}
+.nc-shop-guide .nc-entry-content{margin-inline:auto}
+.nc-social-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.nc-social-links a{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.18);color:#dce8e1;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:750}
+.nc-social-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* Deeper Elementor/theme-builder compatibility */
+.elementor-location-header,.elementor-location-footer{width:100%}
+.elementor-page .nc-main{padding-top:0}
+.elementor-page .nc-main-single{padding-top:26px}
+.elementor-widget-shortcode .ior-map-embed,.elementor-widget-shortcode .kic-related-products{margin-block:0}
+.elementor-widget-theme-post-content .nc-entry-content{max-width:none}
+.elementor-widget-container .nc-table-wrap{margin-inline:0}
+
+/* Iran Outdoor widgets inside Natilus Camp */
+.nc-sidebar .ior-widget,.nc-sidebar .ior-map-embed,.nc-widget .ior-map-embed{min-width:0}
+.nc-widget .ior-iran-map svg{width:100%;height:auto}
+.nc-widget .ior-products-list,.nc-widget .ior-routes-list{margin:0;padding:0;list-style:none}
+.nc-widget .ior-section-title{font-size:17px;color:var(--nc-green);font-weight:900;margin:0 0 12px}
+.ior-card,.ior-route-card,.ior-spot-card{border-radius:16px;overflow:hidden}
+.ior-badge,.ior-difficulty{border-radius:999px!important}
+
+@media(max-width:1080px){
+  .nc-outdoor-panel{grid-template-columns:1fr}
+  .nc-outdoor-copy{padding:4px}
+  .nc-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .nc-outdoor-panel{padding:15px;border-radius:18px}
+  .nc-share-box{align-items:flex-start;flex-direction:column}
+  .nc-related-grid{grid-template-columns:1fr}
+  .nc-post-nav{flex-direction:column}
+  .nc-post-nav a{width:100%}
+  .nc-route-finder-panel,.nc-routes-map-panel,.nc-routes-list-panel,.nc-routes-products-panel{padding:15px}
+}
+.nc-search-page-form{max-width:680px;margin:0 0 26px}
+.nc-search-term{color:var(--nc-orange)}
+.nc-page-header{text-align:center}
+.nc-page-comments{max-width:var(--nc-reading);margin-inline:auto}
+
+/* Editor block styles / reusable graphic elements */
+.is-style-nc-card,.nc-entry-content .is-style-nc-card{background:#fff;border:1px solid var(--nc-line);border-radius:18px;padding:22px;box-shadow:var(--nc-shadow-sm)}
+.is-style-nc-alert,.nc-entry-content .is-style-nc-alert{background:#fff8f3;border:1px solid #f2d4c5;border-inline-start:5px solid var(--nc-orange);border-radius:16px;padding:18px 20px}
+.is-style-nc-highlight,.nc-entry-content .is-style-nc-highlight{background:linear-gradient(135deg,var(--nc-green),#176b55);color:#fff;border-radius:22px;padding:28px;box-shadow:var(--nc-shadow)}
+.is-style-nc-highlight h1,.is-style-nc-highlight h2,.is-style-nc-highlight h3,.is-style-nc-highlight p{color:#fff}
+.is-style-nc-highlight .wp-block-button__link{background:var(--nc-orange);color:#fff}
+.wp-block-button.is-style-nc-ghost .wp-block-button__link{background:transparent;border:2px solid var(--nc-green);color:var(--nc-green)}
+.nc-pattern-route-summary .wp-block-image img{border-radius:18px;box-shadow:var(--nc-shadow-sm)}
+.nc-card-kicker{color:var(--nc-orange);background:rgba(232,82,45,.1)}
+.nc-auto-related-products{margin-top:34px}
+.nc-el-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nc-el-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nc-el-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nc-el-iran-map .ior-map-embed{background:#fff;border:1px solid var(--nc-line);border-radius:18px;padding:16px}
+.nc-el-iran-routes{margin-top:18px}
+.nc-el-video-list{background:#fff;border:1px solid var(--nc-line);border-radius:18px;padding:12px 16px}
+.nc-el-video-list .nc-mini-post{border-color:var(--nc-line)}
+.nc-el-video-list .nc-mini-post h3 a{color:var(--nc-ink)}
+.nc-el-video-list .nc-mini-post span{color:var(--nc-muted)}
+@media(max-width:800px){.nc-el-cols-2,.nc-el-cols-3,.nc-el-cols-4{grid-template-columns:1fr}}

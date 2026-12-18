@@ -35,6 +35,34 @@ $video_posts = nc_get_video_posts(6);
         </section>
     <?php endif; ?>
 
+
+    <?php if (get_theme_mod('nc_show_outdoor_home', true) && shortcode_exists('iran_routes_map') && !is_paged()) : ?>
+        <section class="nc-outdoor-home nc-container" aria-label="<?php esc_attr_e('نقشه مسیرهای ایران', 'natiluscamp'); ?>">
+            <div class="nc-outdoor-panel">
+                <div class="nc-outdoor-copy">
+                    <span class="nc-section-badge"><?php esc_html_e('ایران‌اوت‌دور', 'natiluscamp'); ?></span>
+                    <h2><?php echo esc_html(get_theme_mod('nc_outdoor_title', __('مسیر بعدی سفر را روی نقشه ایران پیدا کن', 'natiluscamp'))); ?></h2>
+                    <p><?php echo esc_html(get_theme_mod('nc_outdoor_subtitle', __('با نقشه تعاملی ایران‌اوت‌دور، مسیر و نقطه کمپ مناسب فصل، استان و سطح سختی را سریع‌تر انتخاب کن.', 'natiluscamp'))); ?></p>
+                    <div class="nc-outdoor-actions">
+                        <a class="nc-btn nc-btn-primary" href="<?php echo esc_url(home_url('/route/')); ?>"><?php esc_html_e('همه مسیرها', 'natiluscamp'); ?></a>
+                        <?php if (get_theme_mod('nc_outdoor_show_finder', true)) : ?>
+                            <a class="nc-btn nc-btn-ghost" href="<?php echo esc_url(get_theme_mod('nc_outdoor_finder_url') ?: home_url('/route/')); ?>"><?php esc_html_e('مسیر‌یاب هوشمند', 'natiluscamp'); ?></a>
+                        <?php endif; ?>
+                    </div>
+                    <?php if (is_active_sidebar('home-outdoor')) dynamic_sidebar('home-outdoor'); ?>
+                </div>
+                <div class="nc-outdoor-map">
+                    <?php echo do_shortcode('[iran_routes_map counts="' . (get_theme_mod('nc_outdoor_show_counts', true) ? 'yes' : 'no') . '"]'); ?>
+                </div>
+            </div>
+            <?php if (get_theme_mod('nc_outdoor_show_routes', true) && shortcode_exists('iran_routes')) : ?>
+                <div class="nc-outdoor-routes-strip">
+                    <?php echo do_shortcode('[iran_routes count="' . (int) get_theme_mod('nc_outdoor_routes_count', 3) . '" columns="3" more="yes"]'); ?>
+                </div>
+            <?php endif; ?>
+        </section>
+    <?php endif; ?>
+
     <?php if (get_theme_mod('nc_show_videos', true) && !empty($video_posts) && !is_paged()) : ?>
         <?php $lead_video = array_shift($video_posts); ?>
         <section class="nc-video-section">
@@ -55,7 +83,7 @@ $video_posts = nc_get_video_posts(6);
         <div class="nc-content-area">
             <div class="nc-section-head">
                 <h2><?php echo is_paged() ? esc_html__('آرشیو نوشته‌ها', 'natiluscamp') : esc_html__('آخرین مطالب مجله', 'natiluscamp'); ?></h2>
-                <a href="<?php echo esc_url(get_post_type_archive_link('post') ?: home_url('/mag/')); ?>"><?php esc_html_e('همه مطالب', 'natiluscamp'); ?></a>
+                <a href="<?php echo esc_url(get_post_type_archive_link('post') ?: nc_magazine_url()); ?>"><?php esc_html_e('همه مطالب', 'natiluscamp'); ?></a>
             </div>
             <?php if (have_posts()) : ?>
                 <div class="nc-card-grid nc-card-grid-mag">

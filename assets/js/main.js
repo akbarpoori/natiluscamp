@@ -29,6 +29,17 @@
     wrap.appendChild(table);
   });
 
+
+  document.querySelectorAll('[data-copy-link]').forEach(function(button){
+    button.addEventListener('click',function(){
+      var url=button.getAttribute('data-copy-link');
+      var done=function(){button.classList.add('is-copied');button.textContent='لینک کپی شد';setTimeout(function(){button.classList.remove('is-copied');button.textContent='کپی لینک'},1800)};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(done)}else{
+        var input=document.createElement('input');input.value=url;document.body.appendChild(input);input.select();try{document.execCommand('copy')}catch(e){}input.remove();done();
+      }
+    });
+  });
+
   document.querySelectorAll('.nc-editor-picks').forEach(function(section){
     var scroller=section.querySelector('.nc-picks-scroller');
     if(!scroller)return;

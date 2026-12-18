@@ -81,7 +81,6 @@
         <nav aria-label="<?php esc_attr_e('منوی موبایل', 'natiluscamp'); ?>">
             <?php wp_nav_menu(['theme_location' => 'primary', 'container' => false, 'menu_class' => 'nc-mobile-menu', 'fallback_cb' => 'nc_fallback_menu', 'depth' => 2]); ?>
         </nav>
-        <a class="nc-btn nc-btn-primary" href="<?php echo esc_url(nc_routes_archive_url()); ?>"><?php esc_html_e('مسیرها و نقاط ایران', 'natiluscamp'); ?></a>
     </div>
 </header>
 <div id="nc-content" class="nc-site-content">

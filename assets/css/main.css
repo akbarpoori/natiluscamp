@@ -867,3 +867,6 @@ html[data-nc-theme="dark"] .nc-store-product-body strong{color:#e7efe9}
   .nc-hero-mosaic .nc-overlay-card{flex:none;width:auto;height:auto;min-height:145px;scroll-snap-align:none}
   .nc-hero-mosaic .nc-overlay-large{grid-column:1/-1;min-height:245px}
 }
+.nc-entry-content code,.nc-entry-content kbd,.nc-entry-content samp,.nc-entry-content a{overflow-wrap:anywhere;word-break:break-word}
+.nc-entry-content pre{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+@media(max-width:700px){.nc-entry-content table{display:block;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}}

@@ -101,7 +101,9 @@ $latest_posts = nc_mag_query(['posts_per_page' => (int) get_option('posts_per_pa
         </div>
         <?php if (get_theme_mod('nc_show_sidebar', true)) : ?>
             <aside class="nc-sidebar nc-home-sidebar">
-                <?php if (is_active_sidebar('home-sidebar')) : dynamic_sidebar('home-sidebar'); else : nc_fallback_sidebar_widgets(); endif; ?>
+                <?php nc_render_home_products_widget(4); ?>
+                <?php nc_render_outdoor_widget('popular', 3); ?>
+                <?php nc_render_outdoor_widget('newest', 3); ?>
             </aside>
         <?php endif; ?>
     </div>

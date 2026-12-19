@@ -58,6 +58,32 @@
     });
   }
 
+  document.querySelectorAll('.nc-mobile-menu .menu-item-has-children').forEach(function(item,index){
+    var submenu=null;
+    Array.prototype.slice.call(item.children).forEach(function(child){
+      if(child.classList&&child.classList.contains('sub-menu')){submenu=child}
+    });
+    if(!submenu||item.querySelector(':scope > .nc-submenu-toggle'))return;
+    var submenuId='nc-mobile-submenu-'+index;
+    submenu.id=submenuId;
+    submenu.hidden=true;
+    var toggle=document.createElement('button');
+    toggle.type='button';
+    toggle.className='nc-submenu-toggle';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls',submenuId);
+    toggle.setAttribute('aria-label','باز کردن زیرمنو');
+    toggle.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 15.8 5.7 9.5l1.4-1.4 4.9 4.9 4.9-4.9 1.4 1.4Z"/></svg>';
+    item.insertBefore(toggle,submenu);
+    toggle.addEventListener('click',function(){
+      var open=submenu.hidden;
+      submenu.hidden=!open;
+      toggle.setAttribute('aria-expanded',open?'true':'false');
+      toggle.setAttribute('aria-label',open?'بستن زیرمنو':'باز کردن زیرمنو');
+      item.classList.toggle('is-submenu-open',open);
+    });
+  });
+
   var searchToggle=document.querySelector('.nc-search-toggle');
   var search=document.getElementById('nc-header-search');
   if(searchToggle&&search){

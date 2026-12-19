@@ -900,3 +900,6 @@ html[data-nc-theme="dark"] .nc-store-product-body strong{color:#e7efe9}
 .nc-topbar .nc-menu .current-menu-item>a:hover,.nc-topbar .nc-menu .current_page_item>a:hover{background:rgba(240,90,40,.26);color:#fff}
 
 body.nc-outdoor-single .nc-site-footer{margin-top:54px}
+
+.elementor-page .nc-magazine-home{padding-top:42px}
+@media(max-width:580px){.elementor-page .nc-magazine-home{padding-top:22px}}

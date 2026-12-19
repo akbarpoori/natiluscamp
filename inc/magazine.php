@@ -40,7 +40,7 @@ function nc_has_video_content($post): bool
     $content = is_object($post) ? (string) $post->post_content : (string) get_post_field('post_content', $post);
     $content .= "
 " . (string) get_post_meta($post_id, '_elementor_data', true);
-    return has_post_format('video', $post) || str_contains($content, '<video') || str_contains($content, 'youtube.com') || str_contains($content, 'youtu.be') || str_contains($content, 'vimeo.com') || str_contains($content, 'wp-block-embed') || str_contains($content, 'aparat.com');
+    return has_post_format('video', $post) || str_contains($content, '<video') || str_contains($content, 'youtube.com') || str_contains($content, 'youtu.be') || str_contains($content, 'vimeo.com') || str_contains($content, 'wp-block-embed') || str_contains($content, 'aparat.com') || str_contains($content, '.mp4') || str_contains($content, 'video/mp4') || str_contains($content, 'wp-video');
 }
 
 function nc_get_video_posts(int $count = 6): array
@@ -142,7 +142,7 @@ function nc_render_home_videos(array $video_posts): void
                     <?php if ($archive_url) : ?><a href="<?php echo esc_url($archive_url); ?>"><?php esc_html_e('همه ویدئوها', 'natiluscamp'); ?></a><?php endif; ?>
                 </div>
                 <div class="nc-video-mixed-grid">
-                    <div class="nc-video-horizontal">
+                    <div class="nc-video-horizontal <?php echo empty($video_posts) ? 'nc-video-horizontal-single' : ''; ?>">
                         <div class="nc-video-lead"><?php nc_overlay_card($lead_video, 'large'); ?></div>
                         <?php if (!empty($video_posts)) : ?>
                             <div class="nc-video-horizontal-list">

@@ -860,3 +860,10 @@ html[data-nc-theme="dark"] .nc-product-rail .kic-related-products .grid-item .in
 html[data-nc-theme="dark"] .nc-product-rail .kic-related-products .p-bd{background:#1a271f!important}
 html[data-nc-theme="dark"] .nc-product-rail .kic-related-products .kic-product-price{color:var(--nc-orange)}
 html[data-nc-theme="dark"] .nc-store-product-body strong{color:#e7efe9}
+
+.nc-video-horizontal.nc-video-horizontal-single{grid-template-columns:1fr}
+@media(max-width:580px){
+  .nc-hero-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:145px;overflow:visible;padding-bottom:0;scroll-snap-type:none}
+  .nc-hero-mosaic .nc-overlay-card{flex:none;width:auto;height:auto;min-height:145px;scroll-snap-align:none}
+  .nc-hero-mosaic .nc-overlay-large{grid-column:1/-1;min-height:245px}
+}

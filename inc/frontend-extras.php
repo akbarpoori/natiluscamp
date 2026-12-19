@@ -247,8 +247,8 @@ function nc_prepare_single_content(string $content): array
 function nc_render_scoped_search(string $context = 'single'): void
 {
     echo '<form role="search" method="get" class="nc-search-form nc-scoped-search" action="' . esc_url(home_url('/')) . '">';
-    echo '<label class="screen-reader-text" for="nc-search-' . esc_attr($context) . '">' . esc_html__('جستجو در مطالب، راهنماها، مسیرها و تجهیزات', 'natiluscamp') . '</label>';
-    echo '<input id="nc-search-' . esc_attr($context) . '" class="nc-search-field" type="search" name="s" value="' . esc_attr(get_search_query()) . '" placeholder="' . esc_attr__('جستجو در مطالب، راهنماها، مسیرها و تجهیزات…', 'natiluscamp') . '">';
+    echo '<label class="screen-reader-text" for="nc-search-' . esc_attr($context) . '">' . esc_html__('جستجو', 'natiluscamp') . '</label>';
+    echo '<input id="nc-search-' . esc_attr($context) . '" class="nc-search-field" type="search" name="s" value="' . esc_attr(get_search_query()) . '">';
     echo '<button class="nc-search-submit" type="submit">' . esc_html__('جستجو', 'natiluscamp') . '</button>';
     echo '</form>';
 }

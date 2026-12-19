@@ -36,7 +36,10 @@ function nc_get_home_hero_posts(int $count = 5): array
 
 function nc_has_video_content($post): bool
 {
+    $post_id = is_object($post) ? (int) $post->ID : (int) $post;
     $content = is_object($post) ? (string) $post->post_content : (string) get_post_field('post_content', $post);
+    $content .= "
+" . (string) get_post_meta($post_id, '_elementor_data', true);
     return has_post_format('video', $post) || str_contains($content, '<video') || str_contains($content, 'youtube.com') || str_contains($content, 'youtu.be') || str_contains($content, 'vimeo.com') || str_contains($content, 'wp-block-embed') || str_contains($content, 'aparat.com');
 }
 

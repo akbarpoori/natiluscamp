@@ -64,9 +64,10 @@ $video_posts = nc_get_video_posts(6);
                     <?php echo do_shortcode('[iran_routes_map counts="' . (get_theme_mod('nc_outdoor_show_counts', true) ? 'yes' : 'no') . '"]'); ?>
                 </div>
             </div>
-            <?php if (get_theme_mod('nc_outdoor_show_routes', true) && shortcode_exists('iran_routes')) : ?>
-                <div class="nc-outdoor-routes-strip">
-                    <?php echo do_shortcode('[iran_routes count="' . (int) get_theme_mod('nc_outdoor_routes_count', 3) . '" columns="3" more="yes"]'); ?>
+            <?php if (get_theme_mod('nc_outdoor_show_routes', true)) : ?>
+                <div class="nc-outdoor-widgets-strip">
+                    <?php nc_render_outdoor_widget('popular', 3); ?>
+                    <?php nc_render_outdoor_widget('newest', 3); ?>
                 </div>
             <?php endif; ?>
         </section>
@@ -96,8 +97,6 @@ $video_posts = nc_get_video_posts(6);
         <?php if (get_theme_mod('nc_show_sidebar', true)) : ?>
             <aside class="nc-sidebar nc-home-sidebar">
                 <?php nc_render_home_products_widget(4); ?>
-                <?php nc_render_outdoor_widget('popular', 3); ?>
-                <?php nc_render_outdoor_widget('newest', 3); ?>
             </aside>
         <?php endif; ?>
     </div>

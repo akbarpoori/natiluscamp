@@ -7,7 +7,7 @@
 
 defined('ABSPATH') || exit;
 
-define('NC_VERSION', '0.7.4');
+define('NC_VERSION', '0.7.5');
 define('NC_DIR', get_template_directory());
 define('NC_URI', get_template_directory_uri());
 

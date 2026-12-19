@@ -9,10 +9,14 @@
 <footer class="nc-site-footer">
     <div class="nc-container nc-footer-grid">
         <section class="nc-footer-brand">
-            <a class="nc-brand nc-footer-logo" href="<?php echo esc_url(home_url('/')); ?>">
-                <span class="nc-brand-main"><?php esc_html_e('NATILUS', 'natiluscamp'); ?></span>
-                <span class="nc-brand-sub"><?php esc_html_e('CAMP MAG', 'natiluscamp'); ?></span>
-            </a>
+            <?php if (has_custom_logo()) : ?>
+                <div class="nc-footer-logo"><?php the_custom_logo(); ?></div>
+            <?php else : ?>
+                <a class="nc-brand nc-footer-logo" href="<?php echo esc_url(home_url('/')); ?>">
+                    <span class="nc-brand-main"><?php esc_html_e('NATILUS', 'natiluscamp'); ?></span>
+                    <span class="nc-brand-sub"><?php esc_html_e('CAMP MAG', 'natiluscamp'); ?></span>
+                </a>
+            <?php endif; ?>
             <p><?php esc_html_e('راهنمای خرید، تجربه مسیر و انتخاب درست تجهیزات طبیعت‌گردی؛ محتوای کاربردی برای سفرهای مطمئن‌تر.', 'natiluscamp'); ?></p>
 
             <?php $social_links = nc_social_links(); ?>

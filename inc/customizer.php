@@ -107,8 +107,6 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
     }
     $wp_customize->add_setting('nc_outdoor_finder_url', ['default'=>'','sanitize_callback'=>'esc_url_raw']);
     $wp_customize->add_control('nc_outdoor_finder_url', ['section'=>'nc_outdoor_home','label'=>__('آدرس صفحه مسیر‌یاب/فیلتر پیشرفته','natiluscamp'),'description'=>__('اگر خالی باشد، برگه‌ای با قالب «مرکز مسیرها و نقشه ایران» به‌صورت خودکار پیدا می‌شود و در نبود آن آرشیو مسیرها باز می‌شود.','natiluscamp'),'type'=>'url']);
-    $wp_customize->add_setting('nc_outdoor_routes_count', ['default'=>3,'sanitize_callback'=>'absint']);
-    $wp_customize->add_control('nc_outdoor_routes_count', ['section'=>'nc_outdoor_home','label'=>__('تعداد مسیرهای زیر نقشه','natiluscamp'),'type'=>'number','input_attrs'=>['min'=>2,'max'=>6]]);
 
     $wp_customize->add_section('nc_single_settings', ['title' => __('صفحه نوشته', 'natiluscamp'), 'panel' => 'nc_magazine']);
     foreach ([

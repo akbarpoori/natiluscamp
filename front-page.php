@@ -14,7 +14,13 @@ get_header();
 $hero_posts = nc_get_home_hero_posts((int) get_theme_mod('nc_hero_count', 5));
 $hero_ids = wp_list_pluck($hero_posts, 'ID');
 $featured_cat = (int) get_theme_mod('nc_featured_category', 0);
-$featured_args = ['posts_per_page' => 6, 'post__not_in' => $hero_ids];
+$featured_args = ['posts_per_page' => (int) get_theme_mod('nc_featured_count', 8), 'post__not_in' => $hero_ids];
+$featured_order = (string) get_theme_mod('nc_featured_order', 'date');
+if ('rand' === $featured_order) {
+    $featured_args['orderby'] = 'rand';
+} elseif ('comment_count' === $featured_order) {
+    $featured_args['orderby'] = 'comment_count date';
+}
 if ($featured_cat) {
     $featured_args['cat'] = $featured_cat;
 }

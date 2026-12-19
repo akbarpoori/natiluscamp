@@ -30,6 +30,14 @@
             <?php wp_nav_menu(['theme_location' => 'primary', 'container' => false, 'menu_class' => 'nc-menu', 'fallback_cb' => 'nc_fallback_menu', 'depth' => 2]); ?>
         </nav>
         <div class="nc-header-actions">
+            <a class="nc-store-btn" href="<?php echo esc_url(nc_store_url()); ?>">
+                <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M7 21a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM4.2 4l.4 2H23l-2.2 9.2a2 2 0 0 1-2 1.6H8.7a2 2 0 0 1-2-1.6L4.5 6H2V4h2.2Zm3 6 1 4.8h10.1l1.3-4.8H7.2Z" transform="translate(0 -2)"/></svg>
+                <span><?php esc_html_e('فروشگاه', 'natiluscamp'); ?></span>
+            </a>
+            <button class="nc-icon-btn nc-theme-toggle" type="button" aria-label="<?php esc_attr_e('تغییر حالت روشن و تاریک', 'natiluscamp'); ?>" aria-pressed="false">
+                <svg class="nc-moon-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.7 15.2A8.8 8.8 0 0 1 8.8 3.3a.8.8 0 0 0-1-1A10.5 10.5 0 1 0 21.7 16a.8.8 0 0 0-1-.8Z"/></svg>
+                <svg class="nc-sun-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-15v3m0 12v3M2 12h3m12 0h3M4.9 4.9l2.1 2.1m8 8 2.1 2.1m0-12.1-2.1 2.1m-8 8-2.1 2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+            </button>
             <button class="nc-icon-btn nc-search-toggle" type="button" aria-expanded="false" aria-controls="nc-header-search" aria-label="<?php esc_attr_e('جستجو', 'natiluscamp'); ?>">
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="m21 19.6-5.8-5.8a7.5 7.5 0 1 0-1.4 1.4l5.8 5.8a1 1 0 0 0 1.4-1.4ZM4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0Z"/></svg>
             </button>
@@ -56,7 +64,7 @@
         }
     }
     ?>
-    <?php if (get_theme_mod('nc_show_categorybar', true) && (has_nav_menu('top') || !empty($nc_category_items))) : ?>
+    <?php if (get_theme_mod('nc_show_categorybar', false) && (has_nav_menu('top') || !empty($nc_category_items))) : ?>
     <nav class="nc-categorybar" aria-label="<?php esc_attr_e('دسته‌بندی مجله', 'natiluscamp'); ?>">
         <div class="nc-container">
             <?php if (has_nav_menu('top')) : ?>
@@ -74,7 +82,7 @@
     <div id="nc-header-search" class="nc-header-search" hidden>
         <div class="nc-container nc-search-inner">
             <?php get_search_form(); ?>
-            <span><?php esc_html_e('جستجو در راهنماها، مسیرها و تجهیزات', 'natiluscamp'); ?></span>
+            <span><?php esc_html_e('جستجو در مطالب، راهنماها، مسیرها و تجهیزات', 'natiluscamp'); ?></span>
         </div>
     </div>
     <div id="nc-mobile-panel" class="nc-mobile-panel" hidden>

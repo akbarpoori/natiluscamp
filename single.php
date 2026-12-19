@@ -14,6 +14,10 @@ get_header();
         $post_id = get_the_ID();
         $kicker = nc_kicker($post_id);
         $subtitle = nc_subtitle($post_id);
+        $content_html = apply_filters('the_content', get_the_content());
+        $prepared_content = nc_prepare_single_content($content_html);
+        $toc_items = $prepared_content['items'];
+        $has_toc = count($toc_items) >= 2;
         ?>
         <article id="post-<?php the_ID(); ?>" <?php post_class('nc-single-article'); ?> itemscope itemtype="https://schema.org/Article">
             <header class="nc-single-header">
@@ -27,8 +31,6 @@ get_header();
                 <?php endif; ?>
                 <div class="nc-entry-meta">
                     <span><?php echo esc_html(get_the_date()); ?></span>
-                    <span class="nc-meta-sep">•</span>
-                    <span><?php echo esc_html(get_the_author_meta('display_name')); ?></span>
                     <?php if (get_theme_mod('nc_show_reading_time', true)) : ?>
                         <span class="nc-meta-sep">•</span>
                         <span><?php echo esc_html(number_format_i18n(nc_reading_time($post_id)) . ' ' . __('دقیقه مطالعه', 'natiluscamp')); ?></span>
@@ -42,18 +44,25 @@ get_header();
                 </figure>
             <?php endif; ?>
 
-            <div class="nc-layout nc-layout-single">
+            <div class="nc-layout nc-layout-single nc-single-three <?php echo $has_toc ? '' : 'nc-no-toc'; ?>">
+                <?php if ($has_toc) : ?>
+                    <aside class="nc-single-toc-rail" aria-label="<?php esc_attr_e('فهرست مطالب', 'natiluscamp'); ?>">
+                        <div class="nc-toc-box">
+                            <strong><?php esc_html_e('فهرست مطالب', 'natiluscamp'); ?></strong>
+                            <ol>
+                                <?php foreach ($toc_items as $toc_item) : ?>
+                                    <li class="nc-toc-level-<?php echo (int) $toc_item['level']; ?>"><a href="#<?php echo esc_attr($toc_item['id']); ?>"><?php echo esc_html($toc_item['text']); ?></a></li>
+                                <?php endforeach; ?>
+                            </ol>
+                        </div>
+                    </aside>
+                <?php endif; ?>
+
                 <div class="nc-content-area">
                     <div class="nc-entry-content" itemprop="articleBody">
-                        <?php the_content(); ?>
+                        <?php echo $prepared_content['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtered post content. ?>
                         <?php wp_link_pages(['before' => '<div class="nc-page-links">' . esc_html__('صفحه‌ها:', 'natiluscamp'), 'after' => '</div>']); ?>
                     </div>
-
-                    <?php if (get_theme_mod('nc_auto_kic_products', true) && shortcode_exists('kic_related_products') && !nc_post_has_related_products($post_id)) : ?>
-                        <section class="nc-auto-related-products">
-                            <?php echo do_shortcode('[kic_related_products count="6"]'); ?>
-                        </section>
-                    <?php endif; ?>
 
                     <?php if (get_theme_mod('nc_show_share', true)) : ?>
                         <section class="nc-share-box" aria-label="<?php esc_attr_e('اشتراک‌گذاری نوشته', 'natiluscamp'); ?>">
@@ -99,16 +108,6 @@ get_header();
                         <?php endif; ?>
                     <?php endif; ?>
 
-                    <?php if (get_theme_mod('nc_show_author_box', true)) : ?>
-                        <div class="nc-author-box" itemprop="author" itemscope itemtype="https://schema.org/Person">
-                            <div class="nc-author-avatar"><?php echo get_avatar(get_the_author_meta('ID'), 72); ?></div>
-                            <div>
-                                <strong itemprop="name"><?php echo esc_html(get_the_author_meta('display_name')); ?></strong>
-                                <p><?php echo esc_html(get_the_author_meta('description') ?: __('تحریریه مجله ناتیلوس کمپ استور', 'natiluscamp')); ?></p>
-                            </div>
-                        </div>
-                    <?php endif; ?>
-
                     <?php if (get_theme_mod('nc_show_post_nav', true)) : ?>
                         <nav class="nc-post-nav" aria-label="<?php esc_attr_e('نوشته قبلی و بعدی', 'natiluscamp'); ?>">
                             <?php previous_post_link('<span class="nc-post-nav-prev">%link</span>', __('نوشته قبلی', 'natiluscamp')); ?>
@@ -123,9 +122,21 @@ get_header();
                     <?php endif; ?>
                 </div>
 
-                <?php if (!$wide) : ?>
-                    <?php get_sidebar(); ?>
-                <?php endif; ?>
+                <aside class="nc-single-product-rail" aria-label="<?php esc_attr_e('جستجو و محصولات مرتبط', 'natiluscamp'); ?>">
+                    <section class="nc-widget nc-single-search-widget">
+                        <h2 class="nc-widget-title"><?php esc_html_e('جستجو در مطالب، راهنماها، مسیرها و تجهیزات', 'natiluscamp'); ?></h2>
+                        <?php nc_render_scoped_search('single'); ?>
+                    </section>
+                    <?php if (shortcode_exists('kic_related_products')) : ?>
+                        <?php $rail_products = trim((string) do_shortcode('[kic_related_products count="4" title=""]')); ?>
+                        <?php if ('' !== $rail_products) : ?>
+                            <section class="nc-widget nc-product-rail">
+                                <h2 class="nc-widget-title"><?php esc_html_e('محصولات مرتبط', 'natiluscamp'); ?></h2>
+                                <?php echo $rail_products; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin-rendered product cards. ?>
+                            </section>
+                        <?php endif; ?>
+                    <?php endif; ?>
+                </aside>
             </div>
         </article>
     <?php endwhile; ?>

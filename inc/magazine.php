@@ -125,6 +125,39 @@ function nc_reelshive_gallery_id(): int
 
 function nc_render_home_videos(array $video_posts): void
 {
+    $gallery_id = nc_reelshive_gallery_id();
+    $has_gallery = $gallery_id && shortcode_exists('reelshive_gallery');
+    $archive_url = nc_videos_archive_url() ?: ($gallery_id ? get_permalink($gallery_id) : '');
+
+    if (!empty($video_posts) && $has_gallery) :
+        $lead_video = array_shift($video_posts);
+        ?>
+        <section class="nc-video-section nc-video-mixed-section">
+            <div class="nc-container">
+                <div class="nc-section-head nc-section-head-invert">
+                    <h2><?php esc_html_e('ویدئوهای مجله', 'natiluscamp'); ?></h2>
+                    <?php if ($archive_url) : ?><a href="<?php echo esc_url($archive_url); ?>"><?php esc_html_e('همه ویدئوها', 'natiluscamp'); ?></a><?php endif; ?>
+                </div>
+                <div class="nc-video-mixed-grid">
+                    <div class="nc-video-horizontal">
+                        <div class="nc-video-lead"><?php nc_overlay_card($lead_video, 'large'); ?></div>
+                        <?php if (!empty($video_posts)) : ?>
+                            <div class="nc-video-horizontal-list">
+                                <?php foreach (array_slice($video_posts, 0, 3) as $post) : nc_mini_list_item($post); endforeach; ?>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                    <aside class="nc-video-vertical" aria-label="<?php esc_attr_e('ریل‌های عمودی', 'natiluscamp'); ?>">
+                        <span class="nc-section-badge"><?php esc_html_e('ریل‌های عمودی', 'natiluscamp'); ?></span>
+                        <div class="nc-reelshive-gallery"><?php echo do_shortcode('[reelshive_gallery id="' . (int) $gallery_id . '"]'); ?></div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+        <?php
+        return;
+    endif;
+
     if (!empty($video_posts)) :
         $lead_video = array_shift($video_posts);
         ?>
@@ -134,7 +167,7 @@ function nc_render_home_videos(array $video_posts): void
                     <?php nc_overlay_card($lead_video, 'large'); ?>
                 </div>
                 <div class="nc-video-list">
-                    <div class="nc-section-head nc-section-head-invert"><h2><?php esc_html_e('ویدئوهای مجله', 'natiluscamp'); ?></h2><?php if (nc_videos_archive_url()) : ?><a href="<?php echo esc_url(nc_videos_archive_url()); ?>"><?php esc_html_e('همه ویدئوها', 'natiluscamp'); ?></a><?php endif; ?></div>
+                    <div class="nc-section-head nc-section-head-invert"><h2><?php esc_html_e('ویدئوهای مجله', 'natiluscamp'); ?></h2><?php if ($archive_url) : ?><a href="<?php echo esc_url($archive_url); ?>"><?php esc_html_e('همه ویدئوها', 'natiluscamp'); ?></a><?php endif; ?></div>
                     <?php foreach (array_slice($video_posts, 0, 4) as $post) : nc_mini_list_item($post); endforeach; ?>
                     <?php if (is_active_sidebar('video-sidebar')) dynamic_sidebar('video-sidebar'); ?>
                 </div>
@@ -144,8 +177,7 @@ function nc_render_home_videos(array $video_posts): void
         return;
     endif;
 
-    $gallery_id = nc_reelshive_gallery_id();
-    if ($gallery_id && shortcode_exists('reelshive_gallery')) :
+    if ($has_gallery) :
         ?>
         <section class="nc-video-section nc-reelshive-section">
             <div class="nc-container nc-reelshive-wrap">
@@ -153,7 +185,7 @@ function nc_render_home_videos(array $video_posts): void
                     <span class="nc-section-badge"><?php esc_html_e('ویدئو و ریل', 'natiluscamp'); ?></span>
                     <h2><?php esc_html_e('ویدئوهای مجله', 'natiluscamp'); ?></h2>
                     <p><?php esc_html_e('ریل‌ها و ویدئوهای کوتاه ناتیلوس را مستقیم داخل مجله ببین؛ از معرفی تجهیزات تا تجربه‌های مسیر و کمپ.', 'natiluscamp'); ?></p>
-                    <a class="nc-btn nc-btn-ghost" href="<?php echo esc_url(nc_videos_archive_url() ?: get_permalink($gallery_id)); ?>"><?php esc_html_e('همه ویدئوها', 'natiluscamp'); ?></a>
+                    <?php if ($archive_url) : ?><a class="nc-btn nc-btn-ghost" href="<?php echo esc_url($archive_url); ?>"><?php esc_html_e('همه ویدئوها', 'natiluscamp'); ?></a><?php endif; ?>
                 </div>
                 <div class="nc-reelshive-gallery"><?php echo do_shortcode('[reelshive_gallery id="' . (int) $gallery_id . '"]'); ?></div>
             </div>

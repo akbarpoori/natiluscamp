@@ -7,11 +7,12 @@
 
 defined('ABSPATH') || exit;
 
-define('NC_VERSION', '0.6.3');
+define('NC_VERSION', '0.7.0');
 define('NC_DIR', get_template_directory());
 define('NC_URI', get_template_directory_uri());
 
 require_once NC_DIR . '/inc/template-functions.php';
+require_once NC_DIR . '/inc/frontend-extras.php';
 require_once NC_DIR . '/inc/magazine.php';
 require_once NC_DIR . '/inc/customizer.php';
 require_once NC_DIR . '/inc/category-colors.php';
@@ -130,6 +131,10 @@ add_action('widgets_init', static function (): void {
     }
 });
 
+add_action('wp_head', static function (): void {
+    echo '<script id="natiluscamp-theme-init">try{var ncStored=localStorage.getItem("nc-theme");var ncTheme=ncStored||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-nc-theme",ncTheme)}catch(e){document.documentElement.setAttribute("data-nc-theme","light")}</script>' . "\n";
+}, 1);
+
 add_action('wp_enqueue_scripts', static function (): void {
     wp_enqueue_style('natiluscamp-main', NC_URI . '/assets/css/main.css', [], NC_VERSION);
     wp_enqueue_script('natiluscamp-main', NC_URI . '/assets/js/main.js', [], NC_VERSION, true);
@@ -141,6 +146,9 @@ add_filter('body_class', static function (array $classes): array {
     }
     if (is_singular() && !is_page()) {
         $classes[] = 'nc-reading';
+    }
+    if (get_theme_mod('nc_sticky_header', false)) {
+        $classes[] = 'nc-has-sticky-header';
     }
     return array_unique($classes);
 });

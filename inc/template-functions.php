@@ -56,7 +56,16 @@ if (!function_exists('nc_breadcrumbs')) {
             }
             echo '<span>' . esc_html(get_the_title()) . '</span>';
         } elseif (is_archive()) {
-            echo '<span>' . esc_html(get_the_archive_title()) . '</span>';
+            if (is_category() || is_tag() || is_tax()) {
+                $nc_archive_label = single_term_title('', false);
+            } elseif (is_post_type_archive()) {
+                $nc_archive_label = post_type_archive_title('', false);
+            } elseif (is_author()) {
+                $nc_archive_label = get_the_author_meta('display_name', (int) get_query_var('author'));
+            } else {
+                $nc_archive_label = wp_strip_all_tags(get_the_archive_title());
+            }
+            echo '<span>' . esc_html($nc_archive_label) . '</span>';
         } elseif (is_search()) {
             echo '<span>' . esc_html__('جستجو', 'natiluscamp') . '</span>';
         } else {

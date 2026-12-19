@@ -82,7 +82,6 @@
     <div id="nc-header-search" class="nc-header-search" hidden>
         <div class="nc-container nc-search-inner">
             <?php get_search_form(); ?>
-            <span><?php esc_html_e('جستجو در مطالب، راهنماها، مسیرها و تجهیزات', 'natiluscamp'); ?></span>
         </div>
     </div>
     <div id="nc-mobile-panel" class="nc-mobile-panel" hidden>

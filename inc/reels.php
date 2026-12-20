@@ -103,6 +103,9 @@ function nc_get_reels_from_gallery(int $gallery_id = 0): array
     $cache[$gallery_id] = array_values($items);
     foreach ($cache[$gallery_id] as $index => $item) {
         $cache[$gallery_id][$index]['archive_index'] = $index;
+        if (0 === strpos((string) $item['title'], 'SnapVideo.app_')) {
+            $cache[$gallery_id][$index]['title'] = sprintf(__('ریل ناتیلوس %s', 'natiluscamp'), number_format_i18n($index + 1));
+        }
     }
     return $cache[$gallery_id];
 }

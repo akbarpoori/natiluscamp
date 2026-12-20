@@ -47,7 +47,7 @@ $latest_query = nc_mag_query([
     <?php if (!$is_latest_archive_view && get_theme_mod('nc_show_featured', true) && !empty($featured_posts)) : ?>
         <section class="nc-editor-picks nc-container">
             <div class="nc-section-head">
-                <h2><?php esc_html_e('منتخب سردبیر', 'natiluscamp'); ?></h2>
+                <h2><?php esc_html_e('پربازدیدترین‌ها', 'natiluscamp'); ?></h2>
                 <div class="nc-carousel-actions"><button type="button" data-scroll="next" aria-label="بعدی">‹</button><button type="button" data-scroll="prev" aria-label="قبلی">›</button></div>
             </div>
             <div class="nc-picks-scroller">

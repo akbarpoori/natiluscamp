@@ -7,7 +7,7 @@
 
 defined('ABSPATH') || exit;
 
-define('NC_VERSION', '0.8.0');
+define('NC_VERSION', '0.8.1');
 define('NC_DIR', get_template_directory());
 define('NC_URI', get_template_directory_uri());
 
@@ -161,6 +161,7 @@ add_action('pre_get_posts', static function (WP_Query $query): void {
     }
     if ($query->is_home()) {
         $query->set('posts_per_page', 9);
+        $query->set('ignore_sticky_posts', true);
     }
     if (!$query->is_archive()) {
         return;

@@ -142,7 +142,7 @@
         reelVideo.setAttribute('src',card.getAttribute('data-video'));
         reelTitle.textContent=card.getAttribute('data-title')||'ریل ناتیلوس';
         var description=card.getAttribute('data-description')||'';
-        reelDescription.textContent=description||'این ریل را در آرشیو ناتیلوس تماشا کنید؛ برای برگرداندن نمای آرشیو، دکمه بازگشت یا ضربدر را بزنید.';
+        reelDescription.textContent=description||'توضیحات این ریل هنوز ثبت نشده است؛ می‌توانید ویدئو را تماشا کنید یا برای دیدن بقیه ریل‌ها به آرشیو برگردید.';
         reelDate.textContent=card.getAttribute('data-date')||'';
       };
       var openReel=function(index,updateUrl){

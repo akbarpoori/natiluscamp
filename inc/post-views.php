@@ -10,6 +10,7 @@ defined('ABSPATH') || exit;
 function nc_post_view_fallback_keys(): array
 {
     return [
+        'jkd_post_views',
         'post_views_count',
         'views',
         'view_count',
@@ -22,19 +23,23 @@ function nc_post_view_fallback_keys(): array
     ];
 }
 
+function nc_get_legacy_post_views(int $post_id): int
+{
+    $views = 0;
+    foreach (nc_post_view_fallback_keys() as $key) {
+        $value = get_post_meta($post_id, $key, true);
+        if (is_numeric($value)) {
+            $views = max($views, (int) $value);
+        }
+    }
+    return $views;
+}
+
 function nc_get_post_views(int $post_id): int
 {
     $native = get_post_meta($post_id, '_nc_post_views', true);
-    if ('' !== (string) $native) {
-        return max(0, (int) $native);
-    }
-    foreach (nc_post_view_fallback_keys() as $key) {
-        $value = get_post_meta($post_id, $key, true);
-        if (is_numeric($value) && (int) $value > 0) {
-            return (int) $value;
-        }
-    }
-    return 0;
+    $native_views = '' !== (string) $native ? max(0, (int) $native) : 0;
+    return max($native_views, nc_get_legacy_post_views($post_id));
 }
 
 function nc_increment_post_views(int $post_id): void

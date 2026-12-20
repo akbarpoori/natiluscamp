@@ -308,7 +308,7 @@ class NC_Elementor_CTA_Box extends NC_Elementor_Base
 class NC_Elementor_Reelshive_Gallery extends NC_Elementor_Base
 {
     public function get_name(): string { return 'nc_reelshive_gallery'; }
-    public function get_title(): string { return __('گالری ویدئو ReelsHive', 'natiluscamp'); }
+    public function get_title(): string { return __('گالری ریلز ناتیلوس', 'natiluscamp'); }
     public function get_icon(): string { return 'eicon-video-camera'; }
 
     protected function register_controls(): void
@@ -332,7 +332,8 @@ class NC_Elementor_Reelshive_Gallery extends NC_Elementor_Base
         }
         echo '<div class="nc-el-reelshive">';
         if ('yes' === ($settings['show_copy'] ?? '')) {
-            echo '<div class="nc-reelshive-copy nc-reelshive-copy-light"><h2>' . esc_html($settings['title'] ?? __('ویدئوهای مجله', 'natiluscamp')) . '</h2><p>' . esc_html__('ریل‌ها و ویدئوهای کوتاه ناتیلوس را مستقیم داخل مجله ببین.', 'natiluscamp') . '</p><a class="nc-btn nc-btn-primary" href="' . esc_url(get_permalink($gallery_id)) . '">' . esc_html__('همه ویدئوها', 'natiluscamp') . '</a></div>';
+            $nc_reels_url = function_exists('nc_reels_archive_url') && nc_reels_archive_url() ? nc_reels_archive_url() : get_permalink($gallery_id);
+            echo '<div class="nc-reelshive-copy nc-reelshive-copy-light"><h2>' . esc_html($settings['title'] ?? __('ریلز ناتیلوس', 'natiluscamp')) . '</h2><p>' . esc_html__('ریل‌های کوتاه ناتیلوس را در آرشیو اختصاصی با نمای تمام‌صفحه ببین.', 'natiluscamp') . '</p><a class="nc-btn nc-btn-primary" href="' . esc_url($nc_reels_url) . '">' . esc_html__('آرشیو ریلز', 'natiluscamp') . '</a></div>';
         } else {
             $this->render_section_title($settings);
         }

@@ -24,6 +24,13 @@ $video_posts = nc_get_video_posts(18);
             <div class="nc-page-intro nc-entry-content"><?php the_content(); ?></div>
         <?php endif; endwhile; endif; ?>
 
+        <?php if (function_exists('nc_reels_archive_url') && nc_reels_archive_url()) : ?>
+            <div class="nc-reels-archive-linkbox">
+                <div><strong><?php esc_html_e('ریلز ناتیلوس', 'natiluscamp'); ?></strong><span><?php esc_html_e('تماشای ریل‌های کوتاه در آرشیو اختصاصی با نمای تمام‌صفحه', 'natiluscamp'); ?></span></div>
+                <a class="nc-btn nc-btn-primary" href="<?php echo esc_url(nc_reels_archive_url()); ?>"><?php esc_html_e('ورود به آرشیو ریلز', 'natiluscamp'); ?></a>
+            </div>
+        <?php endif; ?>
+
         <?php if (!empty($video_posts)) : ?>
             <div class="nc-card-grid nc-card-grid-mag nc-video-grid-archive">
                 <?php foreach ($video_posts as $post) : ?>

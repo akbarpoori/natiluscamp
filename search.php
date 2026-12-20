@@ -18,20 +18,17 @@ get_header();
             <div class="nc-archive-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="64" height="64"><path fill="currentColor" d="m21 19.6-5.8-5.8a7.5 7.5 0 1 0-1.4 1.4l5.8 5.8a1 1 0 0 0 1.4-1.4ZM4 10.5a6.5 6.5 0 1 1 13 0 6.5 6.5 0 0 1-13 0Z"/></svg></div>
         </header>
         <div class="nc-search-page-form"><?php get_search_form(); ?></div>
-        <div class="nc-layout">
-            <div class="nc-content-area">
-                <?php if (have_posts()) : ?>
-                    <div class="nc-card-grid nc-card-grid-mag">
-                        <?php while (have_posts()) : the_post(); ?>
-                            <?php nc_post_card(get_the_ID()); ?>
-                        <?php endwhile; ?>
-                    </div>
-                    <?php the_posts_pagination(['mid_size' => 2, 'prev_text' => __('قبلی', 'natiluscamp'), 'next_text' => __('بعدی', 'natiluscamp')]); ?>
-                <?php else : ?>
-                    <?php get_template_part('template-parts/content', 'none'); ?>
-                <?php endif; ?>
-            </div>
-            <?php get_sidebar(); ?>
+        <div class="nc-search-results">
+            <?php if (have_posts()) : ?>
+                <div class="nc-card-grid nc-card-grid-mag">
+                    <?php while (have_posts()) : the_post(); ?>
+                        <?php nc_post_card(get_the_ID()); ?>
+                    <?php endwhile; ?>
+                </div>
+                <?php the_posts_pagination(['mid_size' => 2, 'prev_text' => __('قبلی', 'natiluscamp'), 'next_text' => __('بعدی', 'natiluscamp')]); ?>
+            <?php else : ?>
+                <?php get_template_part('template-parts/content', 'none'); ?>
+            <?php endif; ?>
         </div>
     </div>
 </main>

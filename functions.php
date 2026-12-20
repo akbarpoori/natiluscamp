@@ -7,13 +7,14 @@
 
 defined('ABSPATH') || exit;
 
-define('NC_VERSION', '0.7.10');
+define('NC_VERSION', '0.8.0');
 define('NC_DIR', get_template_directory());
 define('NC_URI', get_template_directory_uri());
 
 require_once NC_DIR . '/inc/template-functions.php';
 require_once NC_DIR . '/inc/frontend-extras.php';
 require_once NC_DIR . '/inc/magazine.php';
+require_once NC_DIR . '/inc/reels.php';
 require_once NC_DIR . '/inc/customizer.php';
 require_once NC_DIR . '/inc/category-colors.php';
 require_once NC_DIR . '/inc/block-patterns.php';
@@ -147,7 +148,7 @@ add_filter('body_class', static function (array $classes): array {
     if (is_singular() && !is_page()) {
         $classes[] = 'nc-reading';
     }
-    if (get_theme_mod('nc_sticky_header', false)) {
+    if (get_theme_mod('nc_sticky_header', true)) {
         $classes[] = 'nc-has-sticky-header';
     }
     return array_unique($classes);
@@ -155,11 +156,24 @@ add_filter('body_class', static function (array $classes): array {
 
 
 add_action('pre_get_posts', static function (WP_Query $query): void {
-    if (is_admin() || !$query->is_main_query() || !$query->is_archive()) {
+    if (is_admin() || !$query->is_main_query()) {
+        return;
+    }
+    if ($query->is_home()) {
+        $query->set('posts_per_page', 9);
+    }
+    if (!$query->is_archive()) {
         return;
     }
     if (isset($_GET['nc_order']) && 'commented' === sanitize_key(wp_unslash($_GET['nc_order']))) {
         $query->set('orderby', 'comment_count date');
+    }
+});
+
+add_action('init', static function (): void {
+    if (!get_option('nc_sticky_header_enabled_v1')) {
+        set_theme_mod('nc_sticky_header', true);
+        update_option('nc_sticky_header_enabled_v1', 1, false);
     }
 });
 

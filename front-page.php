@@ -26,10 +26,16 @@ if ($featured_cat) {
 }
 $featured_posts = nc_mag_query($featured_args)->posts;
 $video_posts = nc_get_video_posts(6);
-$latest_posts = nc_mag_query(['posts_per_page' => (int) get_option('posts_per_page', 10), 'post__not_in' => $hero_ids])->posts;
+$latest_page = max(1, absint(get_query_var('paged')), absint(get_query_var('page')));
+$is_latest_archive_view = $latest_page > 1;
+$latest_query = nc_mag_query([
+    'posts_per_page' => 9,
+    'paged' => $latest_page,
+    'no_found_rows' => false,
+]);
 ?>
 <main class="nc-main nc-magazine-home nc-static-front" id="primary">
-    <?php if (get_theme_mod('nc_show_hero', true) && !empty($hero_posts)) : ?>
+    <?php if (!$is_latest_archive_view && get_theme_mod('nc_show_hero', true) && !empty($hero_posts)) : ?>
         <section class="nc-hero-mosaic nc-container" aria-label="<?php esc_attr_e('مطالب برگزیده', 'natiluscamp'); ?>">
             <?php foreach ($hero_posts as $index => $post) : ?>
                 <?php nc_overlay_card($post, 0 === $index ? 'large' : 'small'); ?>
@@ -37,7 +43,7 @@ $latest_posts = nc_mag_query(['posts_per_page' => (int) get_option('posts_per_pa
         </section>
     <?php endif; ?>
 
-    <?php if (get_theme_mod('nc_show_featured', true) && !empty($featured_posts)) : ?>
+    <?php if (!$is_latest_archive_view && get_theme_mod('nc_show_featured', true) && !empty($featured_posts)) : ?>
         <section class="nc-editor-picks nc-container">
             <div class="nc-section-head">
                 <h2><?php esc_html_e('منتخب سردبیر', 'natiluscamp'); ?></h2>
@@ -49,7 +55,7 @@ $latest_posts = nc_mag_query(['posts_per_page' => (int) get_option('posts_per_pa
         </section>
     <?php endif; ?>
 
-    <?php if (get_theme_mod('nc_show_outdoor_home', true) && shortcode_exists('iran_routes_map')) : ?>
+    <?php if (!$is_latest_archive_view && get_theme_mod('nc_show_outdoor_home', true) && shortcode_exists('iran_routes_map')) : ?>
         <section class="nc-outdoor-home nc-container" aria-label="<?php esc_attr_e('نقشه مسیرهای ایران', 'natiluscamp'); ?>">
             <div class="nc-outdoor-panel">
                 <div class="nc-outdoor-copy">
@@ -80,11 +86,11 @@ $latest_posts = nc_mag_query(['posts_per_page' => (int) get_option('posts_per_pa
         </section>
     <?php endif; ?>
 
-    <?php if (get_theme_mod('nc_show_videos', true)) : ?>
+    <?php if (!$is_latest_archive_view && get_theme_mod('nc_show_videos', true)) : ?>
         <?php nc_render_home_videos($video_posts); ?>
     <?php endif; ?>
 
-    <?php if (get_theme_mod('nc_show_front_content', false) && have_posts()) : while (have_posts()) : the_post(); if (trim(get_the_content())) : ?>
+    <?php if (!$is_latest_archive_view && get_theme_mod('nc_show_front_content', false) && have_posts()) : while (have_posts()) : the_post(); if (trim(get_the_content())) : ?>
         <section class="nc-front-page-content nc-container">
             <div class="nc-entry-content nc-entry-fullwidth"><?php the_content(); ?></div>
         </section>
@@ -93,12 +99,27 @@ $latest_posts = nc_mag_query(['posts_per_page' => (int) get_option('posts_per_pa
     <div class="nc-container nc-home-main <?php echo esc_attr('sidebar-' . get_theme_mod('nc_sidebar_position', 'left')); ?>">
         <div class="nc-content-area">
             <div class="nc-section-head">
-                <h2><?php esc_html_e('آخرین مطالب مجله', 'natiluscamp'); ?></h2>
-                <a href="<?php echo esc_url(get_permalink(get_option('page_for_posts')) ?: nc_magazine_url()); ?>"><?php esc_html_e('همه مطالب', 'natiluscamp'); ?></a>
+                <h2><?php echo $is_latest_archive_view ? esc_html__('آرشیو نوشته‌ها', 'natiluscamp') : esc_html__('آخرین مطالب مجله', 'natiluscamp'); ?></h2>
+                <a href="<?php echo esc_url(nc_magazine_url()); ?>"><?php esc_html_e('همه مطالب', 'natiluscamp'); ?></a>
             </div>
-            <div class="nc-card-grid nc-card-grid-mag">
-                <?php foreach ($latest_posts as $post) : nc_home_article_card($post); endforeach; ?>
-            </div>
+            <?php if (!empty($latest_query->posts)) : ?>
+                <div class="nc-card-grid nc-card-grid-mag">
+                    <?php foreach ($latest_query->posts as $post) : nc_home_article_card($post); endforeach; ?>
+                </div>
+                <?php if ((int) $latest_query->max_num_pages > 1) : ?>
+                    <?php echo paginate_links([
+                        'base' => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
+                        'format' => '',
+                        'current' => $latest_page,
+                        'total' => (int) $latest_query->max_num_pages,
+                        'mid_size' => 2,
+                        'prev_text' => __('قبلی', 'natiluscamp'),
+                        'next_text' => __('بعدی', 'natiluscamp'),
+                    ]); ?>
+                <?php endif; ?>
+            <?php else : ?>
+                <?php get_template_part('template-parts/content', 'none'); ?>
+            <?php endif; ?>
         </div>
         <?php if (get_theme_mod('nc_show_sidebar', true)) : ?>
             <aside class="nc-sidebar nc-home-sidebar">

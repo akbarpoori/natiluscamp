@@ -125,6 +125,66 @@
     });
   });
 
+  var reelsArchive=document.querySelector('[data-nc-reels-archive]');
+  if(reelsArchive){
+    var reelViewer=reelsArchive.querySelector('.nc-reel-viewer');
+    var reelButtons=Array.prototype.slice.call(reelsArchive.querySelectorAll('.nc-reel-open[data-video]'));
+    if(reelViewer&&reelButtons.length){
+      var reelVideo=reelViewer.querySelector('.nc-reel-viewer-video');
+      var reelTitle=reelViewer.querySelector('.nc-reel-viewer-title');
+      var reelDescription=reelViewer.querySelector('.nc-reel-viewer-description');
+      var reelDate=reelViewer.querySelector('.nc-reel-viewer-date');
+      var currentReel=0;
+      var reelHash=function(index){return '#reel-'+index};
+      var fillReel=function(index){
+        currentReel=(index+reelButtons.length)%reelButtons.length;
+        var card=reelButtons[currentReel];
+        reelVideo.setAttribute('src',card.getAttribute('data-video'));
+        reelTitle.textContent=card.getAttribute('data-title')||'ریل ناتیلوس';
+        var description=card.getAttribute('data-description')||'';
+        reelDescription.textContent=description||'این ریل را در آرشیو ناتیلوس تماشا کنید؛ برای برگرداندن نمای آرشیو، دکمه بازگشت یا ضربدر را بزنید.';
+        reelDate.textContent=card.getAttribute('data-date')||'';
+      };
+      var openReel=function(index,updateUrl){
+        fillReel(index);
+        reelViewer.hidden=false;
+        document.body.classList.add('nc-reel-viewer-open');
+        reelVideo.load();
+        var playPromise=reelVideo.play();
+        if(playPromise&&playPromise.catch){playPromise.catch(function(){})}
+        if(updateUrl!==false&&window.history&&history.pushState){history.pushState({ncReel:currentReel},'',reelHash(currentReel))}
+      };
+      var closeReel=function(){
+        reelVideo.pause();
+        reelVideo.removeAttribute('src');
+        reelVideo.load();
+        reelViewer.hidden=true;
+        document.body.classList.remove('nc-reel-viewer-open');
+        if(window.history&&history.replaceState){history.replaceState(null,'',window.location.pathname+window.location.search)}
+      };
+      reelButtons.forEach(function(card){
+        card.addEventListener('click',function(){openReel(parseInt(card.getAttribute('data-reel-index'),10)||0,true)});
+      });
+      reelViewer.querySelectorAll('[data-reel-close]').forEach(function(closeButton){closeButton.addEventListener('click',closeReel)});
+      var prev=reelViewer.querySelector('[data-reel-prev]');
+      var next=reelViewer.querySelector('[data-reel-next]');
+      if(prev){prev.addEventListener('click',function(){fillReel(currentReel-1);reelVideo.load();var p=reelVideo.play();if(p&&p.catch){p.catch(function(){})};if(window.history&&history.replaceState){history.replaceState(null,'',reelHash(currentReel))}})}
+      if(next){next.addEventListener('click',function(){fillReel(currentReel+1);reelVideo.load();var p=reelVideo.play();if(p&&p.catch){p.catch(function(){})};if(window.history&&history.replaceState){history.replaceState(null,'',reelHash(currentReel))}})}
+      document.addEventListener('keydown',function(event){
+        if(reelViewer.hidden)return;
+        if(event.key==='Escape'){closeReel()}
+        if(event.key==='ArrowRight'&&next){next.click()}
+        if(event.key==='ArrowLeft'&&prev){prev.click()}
+      });
+      window.addEventListener('popstate',function(){
+        var match=window.location.hash.match(/^#reel-(\d+)$/);
+        if(match&&reelButtons[parseInt(match[1],10)]){openReel(parseInt(match[1],10),false)}else if(!reelViewer.hidden){closeReel()}
+      });
+      var initialMatch=window.location.hash.match(/^#reel-(\d+)$/);
+      if(initialMatch&&reelButtons[parseInt(initialMatch[1],10)]){openReel(parseInt(initialMatch[1],10),false)}
+    }
+  }
+
   var progress=document.querySelector('.nc-reading-progress span');
   var content=document.querySelector('.nc-entry-content');
   var backTop=document.querySelector('.nc-backtotop');

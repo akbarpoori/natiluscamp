@@ -20,18 +20,8 @@ function nc_mag_query(array $args = []): WP_Query
 
 function nc_get_home_hero_posts(int $count = 5): array
 {
-    $sticky = get_option('sticky_posts', []);
-    $posts = [];
-    if (!empty($sticky)) {
-        $q = nc_mag_query(['post__in' => array_map('intval', $sticky), 'posts_per_page' => $count, 'orderby' => 'post__in']);
-        $posts = $q->posts;
-    }
-    if (count($posts) < $count) {
-        $exclude = wp_list_pluck($posts, 'ID');
-        $q = nc_mag_query(['posts_per_page' => $count - count($posts), 'post__not_in' => $exclude]);
-        $posts = array_merge($posts, $q->posts);
-    }
-    return array_slice($posts, 0, max(1, $count));
+    $q = nc_mag_query(['posts_per_page' => max(1, $count), 'orderby' => 'date', 'order' => 'DESC']);
+    return array_slice($q->posts, 0, max(1, $count));
 }
 
 function nc_has_video_content($post): bool
@@ -150,9 +140,17 @@ function nc_render_home_videos(array $video_posts): void
                             </div>
                         <?php endif; ?>
                     </div>
-                    <aside class="nc-video-vertical" aria-label="<?php esc_attr_e('ریل‌های عمودی', 'natiluscamp'); ?>">
-                        <span class="nc-section-badge"><?php esc_html_e('ریل‌های عمودی', 'natiluscamp'); ?></span>
-                        <div class="nc-reelshive-gallery"><?php echo do_shortcode('[reelshive_gallery id="' . (int) $gallery_id . '"]'); ?></div>
+                    <aside class="nc-video-vertical" aria-label="<?php esc_attr_e('ریلز', 'natiluscamp'); ?>">
+                        <div class="nc-home-reels-head">
+                            <span class="nc-section-badge"><?php esc_html_e('ریلز', 'natiluscamp'); ?></span>
+                            <?php if (nc_reels_archive_url()) : ?><a href="<?php echo esc_url(nc_reels_archive_url()); ?>"><?php esc_html_e('آرشیو ریلز', 'natiluscamp'); ?></a><?php endif; ?>
+                        </div>
+                        <?php $home_reels = nc_get_home_reels(nc_get_reels_from_gallery($gallery_id), (int) get_theme_mod('nc_home_reel_count', 3)); ?>
+                        <?php if (!empty($home_reels)) : ?>
+                            <div class="nc-home-reels-list"><?php nc_render_home_reel_cards($home_reels); ?></div>
+                        <?php else : ?>
+                            <div class="nc-reelshive-gallery"><?php echo do_shortcode('[reelshive_gallery id="' . (int) $gallery_id . '"]'); ?></div>
+                        <?php endif; ?>
                     </aside>
                 </div>
             </div>
@@ -181,16 +179,21 @@ function nc_render_home_videos(array $video_posts): void
     endif;
 
     if ($has_gallery) :
+        $home_reels = nc_get_home_reels(nc_get_reels_from_gallery($gallery_id), (int) get_theme_mod('nc_home_reel_count', 3));
         ?>
         <section class="nc-video-section nc-reelshive-section">
             <div class="nc-container nc-reelshive-wrap">
                 <div class="nc-reelshive-copy">
-                    <span class="nc-section-badge"><?php esc_html_e('ویدئو و ریل', 'natiluscamp'); ?></span>
-                    <h2><?php esc_html_e('ویدئوهای مجله', 'natiluscamp'); ?></h2>
-                    <p><?php esc_html_e('ریل‌ها و ویدئوهای کوتاه ناتیلوس را مستقیم داخل مجله ببین؛ از معرفی تجهیزات تا تجربه‌های مسیر و کمپ.', 'natiluscamp'); ?></p>
-                    <?php if ($archive_url) : ?><a class="nc-btn nc-btn-ghost" href="<?php echo esc_url($archive_url); ?>"><?php esc_html_e('همه ویدئوها', 'natiluscamp'); ?></a><?php endif; ?>
+                    <span class="nc-section-badge"><?php esc_html_e('ریلز', 'natiluscamp'); ?></span>
+                    <h2><?php esc_html_e('ریلز ناتیلوس', 'natiluscamp'); ?></h2>
+                    <p><?php esc_html_e('چند ریل منتخب را همین‌جا ببین و برای تجربه کامل، وارد آرشیو اختصاصی ریلز شو.', 'natiluscamp'); ?></p>
+                    <?php if (nc_reels_archive_url()) : ?><a class="nc-btn nc-btn-ghost" href="<?php echo esc_url(nc_reels_archive_url()); ?>"><?php esc_html_e('آرشیو ریلز', 'natiluscamp'); ?></a><?php endif; ?>
                 </div>
-                <div class="nc-reelshive-gallery"><?php echo do_shortcode('[reelshive_gallery id="' . (int) $gallery_id . '"]'); ?></div>
+                <?php if (!empty($home_reels)) : ?>
+                    <div class="nc-home-reels-list nc-home-reels-list-wide"><?php nc_render_home_reel_cards($home_reels); ?></div>
+                <?php else : ?>
+                    <div class="nc-reelshive-gallery"><?php echo do_shortcode('[reelshive_gallery id="' . (int) $gallery_id . '"]'); ?></div>
+                <?php endif; ?>
             </div>
         </section>
         <?php

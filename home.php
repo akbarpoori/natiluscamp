@@ -19,9 +19,10 @@ if ('rand' === $featured_order) {
 if ($featured_cat) $featured_args['cat'] = $featured_cat;
 $featured_posts = nc_mag_query($featured_args)->posts;
 $video_posts = nc_get_video_posts(6);
+$is_posts_archive = is_home() && !is_front_page();
 ?>
 <main class="nc-main nc-magazine-home" id="primary">
-    <?php if (get_theme_mod('nc_show_hero', true) && !empty($hero_posts) && !is_paged()) : ?>
+    <?php if (!$is_posts_archive && get_theme_mod('nc_show_hero', true) && !empty($hero_posts) && !is_paged()) : ?>
         <section class="nc-hero-mosaic nc-container" aria-label="<?php esc_attr_e('مطالب برگزیده', 'natiluscamp'); ?>">
             <?php foreach ($hero_posts as $index => $post) : ?>
                 <?php nc_overlay_card($post, 0 === $index ? 'large' : 'small'); ?>
@@ -29,7 +30,7 @@ $video_posts = nc_get_video_posts(6);
         </section>
     <?php endif; ?>
 
-    <?php if (get_theme_mod('nc_show_featured', true) && !empty($featured_posts) && !is_paged()) : ?>
+    <?php if (!$is_posts_archive && get_theme_mod('nc_show_featured', true) && !empty($featured_posts) && !is_paged()) : ?>
         <section class="nc-editor-picks nc-container">
             <div class="nc-section-head">
                 <h2><?php esc_html_e('منتخب سردبیر', 'natiluscamp'); ?></h2>
@@ -42,7 +43,7 @@ $video_posts = nc_get_video_posts(6);
     <?php endif; ?>
 
 
-    <?php if (get_theme_mod('nc_show_outdoor_home', true) && shortcode_exists('iran_routes_map') && !is_paged()) : ?>
+    <?php if (!$is_posts_archive && get_theme_mod('nc_show_outdoor_home', true) && shortcode_exists('iran_routes_map') && !is_paged()) : ?>
         <section class="nc-outdoor-home nc-container" aria-label="<?php esc_attr_e('نقشه مسیرهای ایران', 'natiluscamp'); ?>">
             <div class="nc-outdoor-panel">
                 <div class="nc-outdoor-copy">
@@ -73,15 +74,17 @@ $video_posts = nc_get_video_posts(6);
         </section>
     <?php endif; ?>
 
-    <?php if (get_theme_mod('nc_show_videos', true)) : ?>
+    <?php if (!$is_posts_archive && get_theme_mod('nc_show_videos', true) && !is_paged()) : ?>
         <?php nc_render_home_videos($video_posts); ?>
     <?php endif; ?>
 
     <div class="nc-container nc-home-main <?php echo esc_attr('sidebar-' . get_theme_mod('nc_sidebar_position', 'left')); ?>">
         <div class="nc-content-area">
             <div class="nc-section-head">
-                <h2><?php echo is_paged() ? esc_html__('آرشیو نوشته‌ها', 'natiluscamp') : esc_html__('آخرین مطالب مجله', 'natiluscamp'); ?></h2>
-                <a href="<?php echo esc_url(get_post_type_archive_link('post') ?: nc_magazine_url()); ?>"><?php esc_html_e('همه مطالب', 'natiluscamp'); ?></a>
+                <h2><?php echo ($is_posts_archive || is_paged()) ? esc_html__('آرشیو نوشته‌ها', 'natiluscamp') : esc_html__('آخرین مطالب مجله', 'natiluscamp'); ?></h2>
+                <?php if (!$is_posts_archive) : ?>
+                    <a href="<?php echo esc_url(nc_magazine_url()); ?>"><?php esc_html_e('همه مطالب', 'natiluscamp'); ?></a>
+                <?php endif; ?>
             </div>
             <?php if (have_posts()) : ?>
                 <div class="nc-card-grid nc-card-grid-mag">

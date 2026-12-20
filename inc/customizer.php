@@ -52,7 +52,7 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
         'nc_show_front_content'=>[false,__('نمایش محتوای صفحه اصلی استاتیک بعد از بخش‌های مجله','natiluscamp')],
         'nc_show_breadcrumbs'=>[true,__('نمایش breadcrumbs در صفحات داخلی','natiluscamp')],
         'nc_show_backtotop'=>[true,__('نمایش دکمه بازگشت به بالا','natiluscamp')],
-        'nc_sticky_header'=>[false,__('هدر و منوی اصلی چسبنده باشد','natiluscamp')],
+        'nc_sticky_header'=>[true,__('هدر و منوی اصلی چسبنده باشد','natiluscamp')],
     ] as $id=>[$default,$label]) {
         $wp_customize->add_setting($id,['default'=>$default,'sanitize_callback'=>'nc_sanitize_checkbox']);
         $wp_customize->add_control($id,['section'=>'nc_layout','label'=>$label,'type'=>'checkbox']);
@@ -61,6 +61,12 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
     $wp_customize->add_control('nc_video_category', ['section'=>'nc_layout','label'=>__('دسته ویدئوها (صفر = تشخیص خودکار)','natiluscamp'),'type'=>'dropdown','choices'=>[0=>__('تشخیص خودکار','natiluscamp')]+wp_list_pluck(get_categories(['hide_empty'=>false]),'name','term_id')]);
     $wp_customize->add_setting('nc_reelshive_gallery_id', ['default'=>0,'sanitize_callback'=>'absint']);
     $wp_customize->add_control('nc_reelshive_gallery_id', ['section'=>'nc_layout','label'=>__('شناسه گالری ReelsHive (صفر = تشخیص خودکار)','natiluscamp'),'type'=>'number','input_attrs'=>['min'=>0]]);
+    $wp_customize->add_setting('nc_home_reel_count', ['default'=>3,'sanitize_callback'=>'absint']);
+    $wp_customize->add_control('nc_home_reel_count', ['section'=>'nc_layout','label'=>__('تعداد ریلزهای صفحه اصلی','natiluscamp'),'type'=>'number','input_attrs'=>['min'=>1,'max'=>6]]);
+    $wp_customize->add_setting('nc_home_reel_selection', ['default'=>'','sanitize_callback'=>'sanitize_textarea_field']);
+    $wp_customize->add_control('nc_home_reel_selection', ['section'=>'nc_layout','label'=>__('ریلزهای منتخب صفحه اصلی','natiluscamp'),'description'=>__('با ویرگول یا خط جدید وارد کنید؛ شناسه ریل، شناسه رسانه، نام فایل یا بخشی از URL قابل قبول است. خالی = چند ریل اول گالری.','natiluscamp'),'type'=>'textarea']);
+    $wp_customize->add_setting('nc_reels_url', ['default'=>'','sanitize_callback'=>'esc_url_raw']);
+    $wp_customize->add_control('nc_reels_url', ['section'=>'nc_layout','label'=>__('آدرس سفارشی آرشیو ریلز','natiluscamp'),'description'=>__('اگر خالی باشد، برگه‌ای با قالب «آرشیو ریلز» به‌صورت خودکار پیدا می‌شود.','natiluscamp'),'type'=>'url']);
     $wp_customize->add_setting('nc_videos_url', ['default'=>'','sanitize_callback'=>'esc_url_raw']);
     $wp_customize->add_control('nc_videos_url', ['section'=>'nc_layout','label'=>__('آدرس سفارشی صفحه همه ویدئوها','natiluscamp'),'description'=>__('اگر خالی باشد، برگه‌ای با قالب «آرشیو ویدئوهای مجله» به‌صورت خودکار پیدا می‌شود.','natiluscamp'),'type'=>'url']);
     $wp_customize->add_setting('nc_sidebar_position',['default'=>'left','sanitize_callback'=>'nc_sanitize_select']);

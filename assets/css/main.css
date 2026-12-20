@@ -627,10 +627,10 @@ body{font-size:var(--nc-body-size,16px)}
   .nc-post-nav a{width:100%}
   .nc-route-finder-panel,.nc-routes-map-panel,.nc-routes-list-panel,.nc-routes-products-panel{padding:15px}
 }
-.nc-search-page-form{max-width:680px;margin:0 0 26px}
-.nc-search-page-form .nc-search-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.nc-search-page-form{max-width:none;margin:0 0 26px}
+.nc-search-page-form .nc-search-form{display:flex;align-items:stretch}
 .nc-search-page-form .nc-search-field{width:auto;height:54px}
-.nc-search-page-form .nc-search-submit{width:100%;min-height:54px;display:inline-flex;align-items:center;justify-content:center;padding-inline:18px}
+.nc-search-page-form .nc-search-submit{width:auto;min-width:0;min-height:54px;display:inline-flex;align-items:center;justify-content:center;padding-inline:26px}
 .nc-search-results{min-width:0}
 .nc-search-term{color:var(--nc-orange)}
 .nc-page-header{text-align:center}

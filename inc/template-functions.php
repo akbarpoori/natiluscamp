@@ -194,9 +194,8 @@ if (!function_exists('nc_fallback_sidebar_widgets')) {
 if (!function_exists('nc_reading_meta')) {
     function nc_reading_meta(int $post_id): void
     {
-        $date = get_the_date('', $post_id);
         echo '<div class="nc-entry-meta">';
-        echo '<span>' . esc_html($date) . '</span>';
+        echo '<span>' . esc_html(number_format_i18n(nc_reading_time($post_id)) . ' ' . __('دقیقه مطالعه', 'natiluscamp')) . '</span>';
         echo '</div>';
     }
 }
@@ -223,9 +222,6 @@ if (!function_exists('nc_post_card')) {
             echo '<a class="nc-card-cat"' . $cat_style . ' href="' . esc_url(get_category_link($cats[0])) . '">' . esc_html($cats[0]->name) . '</a>';
         }
         echo '<h2 class="nc-card-title"><a href="' . esc_url(get_permalink($post_id)) . '">' . esc_html(get_the_title($post_id)) . '</a></h2>';
-        if (get_theme_mod('nc_show_card_meta', true)) {
-            echo '<div class="nc-card-meta"><span>' . esc_html(get_the_date('', $post_id)) . '</span></div>';
-        }
         if (get_theme_mod('nc_show_excerpt', true)) {
             echo '<div class="nc-card-excerpt">' . wp_kses_post(get_the_excerpt($post_id)) . '</div>';
         }

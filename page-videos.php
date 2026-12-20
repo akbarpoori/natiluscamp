@@ -41,7 +41,7 @@ $video_posts = nc_get_video_posts(18);
                         </a>
                         <div class="nc-card-body">
                             <h2 class="nc-card-title"><a href="<?php echo esc_url(get_permalink($post)); ?>"><?php echo esc_html(get_the_title($post)); ?></a></h2>
-                            <div class="nc-card-meta"><span><?php echo esc_html(get_the_date('', $post)); ?></span><span><?php echo esc_html(sprintf(__('%d دقیقه مطالعه', 'natiluscamp'), nc_reading_time((int) $post->ID))); ?></span></div>
+                            <div class="nc-card-meta"><span><?php echo esc_html(sprintf(__('%d دقیقه مطالعه', 'natiluscamp'), nc_reading_time((int) $post->ID))); ?></span></div>
                         </div>
                     </article>
                 <?php endforeach; ?>

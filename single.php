@@ -35,13 +35,11 @@ get_header();
                             <?php if ('' !== $subtitle) : ?>
                                 <p class="nc-subtitle-line" itemprop="description"><?php echo esc_html($subtitle); ?></p>
                             <?php endif; ?>
-                            <div class="nc-entry-meta">
-                                <span><?php echo esc_html(get_the_date()); ?></span>
-                                <?php if (get_theme_mod('nc_show_reading_time', true)) : ?>
-                                    <span class="nc-meta-sep">•</span>
+                            <?php if (get_theme_mod('nc_show_reading_time', true)) : ?>
+                                <div class="nc-entry-meta">
                                     <span><?php echo esc_html(number_format_i18n(nc_reading_time($post_id)) . ' ' . __('دقیقه مطالعه', 'natiluscamp')); ?></span>
-                                <?php endif; ?>
-                            </div>
+                                </div>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </header>
@@ -55,13 +53,11 @@ get_header();
                     <?php if ('' !== $subtitle) : ?>
                         <p class="nc-subtitle-line" itemprop="description"><?php echo esc_html($subtitle); ?></p>
                     <?php endif; ?>
-                    <div class="nc-entry-meta">
-                        <span><?php echo esc_html(get_the_date()); ?></span>
-                        <?php if (get_theme_mod('nc_show_reading_time', true)) : ?>
-                            <span class="nc-meta-sep">•</span>
+                    <?php if (get_theme_mod('nc_show_reading_time', true)) : ?>
+                        <div class="nc-entry-meta">
                             <span><?php echo esc_html(number_format_i18n(nc_reading_time($post_id)) . ' ' . __('دقیقه مطالعه', 'natiluscamp')); ?></span>
-                        <?php endif; ?>
-                    </div>
+                        </div>
+                    <?php endif; ?>
                 </header>
             <?php endif; ?>
 

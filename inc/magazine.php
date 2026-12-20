@@ -91,7 +91,7 @@ function nc_mini_list_item(WP_Post $post): void
     $id=(int)$post->ID;
     echo '<article class="nc-mini-post"><a class="nc-mini-thumb" href="' . esc_url(get_permalink($id)) . '">';
     echo has_post_thumbnail($id) ? get_the_post_thumbnail($id,'thumbnail',['loading'=>'lazy']) : '<span class="nc-thumb-fallback"></span>';
-    echo '</a><div><h3><a href="' . esc_url(get_permalink($id)) . '">' . esc_html(get_the_title($id)) . '</a></h3><span>' . esc_html(get_the_date('', $id)) . '</span></div></article>';
+    echo '</a><div><h3><a href="' . esc_url(get_permalink($id)) . '">' . esc_html(get_the_title($id)) . '</a></h3></div></article>';
 }
 
 function nc_home_article_card(WP_Post $post): void

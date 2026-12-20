@@ -94,7 +94,7 @@ class NC_Elementor_Post_Hero extends NC_Elementor_Base
             echo '<p class="nc-subtitle-line" itemprop="description">' . esc_html($subtitle) . '</p>';
         }
         if ('yes' === ($settings['show_meta'] ?? '')) {
-            echo '<div class="nc-entry-meta"><span>' . esc_html(get_the_date('', $post_id)) . '</span><span class="nc-meta-sep">•</span><span>' . esc_html(get_the_author_meta('display_name', (int) get_post_field('post_author', $post_id))) . '</span>';
+            echo '<div class="nc-entry-meta"><span>' . esc_html(get_the_author_meta('display_name', (int) get_post_field('post_author', $post_id))) . '</span>';
             if (get_theme_mod('nc_show_reading_time', true) && function_exists('nc_reading_time')) {
                 echo '<span class="nc-meta-sep">•</span><span>' . esc_html(number_format_i18n(nc_reading_time($post_id)) . ' ' . __('دقیقه مطالعه', 'natiluscamp')) . '</span>';
             }

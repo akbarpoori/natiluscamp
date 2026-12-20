@@ -37,6 +37,13 @@ get_header();
             </section>
         <?php endif; ?>
 
+        <div class="nc-outdoor-widgets-strip nc-routes-hub-widgets">
+            <?php
+            nc_render_outdoor_widget('popular', 3);
+            nc_render_outdoor_widget('newest', 3);
+            ?>
+        </div>
+
         <?php if (shortcode_exists('iran_routes')) : ?>
             <section class="nc-routes-list-panel">
                 <div class="nc-section-head"><h2><?php esc_html_e('مسیرهای منتخب', 'natiluscamp'); ?></h2><div class="nc-section-links"><a href="<?php echo esc_url(nc_routes_archive_url()); ?>"><?php esc_html_e('همه مسیرها', 'natiluscamp'); ?></a><a href="<?php echo esc_url(nc_spots_archive_url()); ?>"><?php esc_html_e('نقاط طبیعی و کمپ', 'natiluscamp'); ?></a></div></div>

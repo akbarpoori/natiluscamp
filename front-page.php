@@ -15,7 +15,7 @@ $hero_posts = nc_get_home_hero_posts((int) get_theme_mod('nc_hero_count', 5));
 $hero_ids = wp_list_pluck($hero_posts, 'ID');
 $featured_cat = (int) get_theme_mod('nc_featured_category', 0);
 $featured_args = ['posts_per_page' => (int) get_theme_mod('nc_featured_count', 8), 'post__not_in' => $hero_ids];
-$featured_order = (string) get_theme_mod('nc_featured_order', 'date');
+$featured_order = (string) get_theme_mod('nc_featured_order', 'views');
 if ('rand' === $featured_order) {
     $featured_args['orderby'] = 'rand';
 } elseif ('comment_count' === $featured_order) {
@@ -24,7 +24,8 @@ if ('rand' === $featured_order) {
 if ($featured_cat) {
     $featured_args['cat'] = $featured_cat;
 }
-$featured_posts = nc_mag_query($featured_args)->posts;
+$featured_count = max(1, (int) get_theme_mod('nc_featured_count', 8));
+$featured_posts = 'views' === $featured_order ? nc_get_most_viewed_posts($featured_args, $featured_count) : nc_mag_query($featured_args)->posts;
 $video_posts = nc_get_video_posts(6);
 $latest_page = max(1, absint(get_query_var('paged')), absint(get_query_var('page')));
 $is_latest_archive_view = $latest_page > 1;

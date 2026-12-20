@@ -40,8 +40,8 @@ add_action('customize_register', static function (WP_Customize_Manager $wp_custo
     $wp_customize->add_control('nc_featured_category', ['section'=>'nc_layout','label'=>__('دسته منتخب سردبیر (صفر = آخرین نوشته‌ها)','natiluscamp'),'type'=>'dropdown','choices'=>[0=>__('آخرین نوشته‌ها','natiluscamp')]+wp_list_pluck(get_categories(['hide_empty'=>false]),'name','term_id')]);
     $wp_customize->add_setting('nc_featured_count', ['default'=>8,'sanitize_callback'=>'absint']);
     $wp_customize->add_control('nc_featured_count', ['section'=>'nc_layout','label'=>__('تعداد مطالب منتخب سردبیر','natiluscamp'),'type'=>'number','input_attrs'=>['min'=>4,'max'=>12]]);
-    $wp_customize->add_setting('nc_featured_order', ['default'=>'date','sanitize_callback'=>'nc_sanitize_select']);
-    $wp_customize->add_control('nc_featured_order', ['section'=>'nc_layout','label'=>__('منبع چرخش منتخب سردبیر','natiluscamp'),'type'=>'select','choices'=>['date'=>__('جدیدترین','natiluscamp'),'comment_count'=>__('پربحث‌ترین','natiluscamp'),'rand'=>__('تصادفی/چرخشی','natiluscamp')]]);
+    $wp_customize->add_setting('nc_featured_order', ['default'=>'views','sanitize_callback'=>'nc_sanitize_select']);
+    $wp_customize->add_control('nc_featured_order', ['section'=>'nc_layout','label'=>__('منبع چرخش منتخب سردبیر','natiluscamp'),'type'=>'select','choices'=>['views'=>__('پربازدیدترین','natiluscamp'),'date'=>__('جدیدترین','natiluscamp'),'comment_count'=>__('پربحث‌ترین','natiluscamp'),'rand'=>__('تصادفی/چرخشی','natiluscamp')]]);
     foreach ([
         'nc_show_hero'=>[true,__('نمایش موزاییک هیرو','natiluscamp')],
         'nc_show_featured'=>[true,__('نمایش منتخب سردبیر','natiluscamp')],

@@ -7,7 +7,7 @@
 
 defined('ABSPATH') || exit;
 
-define('NC_VERSION', '0.8.4');
+define('NC_VERSION', '0.8.5');
 define('NC_DIR', get_template_directory());
 define('NC_URI', get_template_directory_uri());
 
@@ -15,6 +15,7 @@ require_once NC_DIR . '/inc/template-functions.php';
 require_once NC_DIR . '/inc/frontend-extras.php';
 require_once NC_DIR . '/inc/magazine.php';
 require_once NC_DIR . '/inc/reels.php';
+require_once NC_DIR . '/inc/post-views.php';
 require_once NC_DIR . '/inc/customizer.php';
 require_once NC_DIR . '/inc/category-colors.php';
 require_once NC_DIR . '/inc/block-patterns.php';
@@ -175,6 +176,10 @@ add_action('init', static function (): void {
     if (!get_option('nc_sticky_header_enabled_v1')) {
         set_theme_mod('nc_sticky_header', true);
         update_option('nc_sticky_header_enabled_v1', 1, false);
+    }
+    if (!get_option('nc_editor_picks_views_v1')) {
+        set_theme_mod('nc_featured_order', 'views');
+        update_option('nc_editor_picks_views_v1', 1, false);
     }
 });
 

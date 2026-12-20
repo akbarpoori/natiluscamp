@@ -7,7 +7,7 @@
 
 defined('ABSPATH') || exit;
 
-define('NC_VERSION', '0.8.9');
+define('NC_VERSION', '0.9.0');
 define('NC_DIR', get_template_directory());
 define('NC_URI', get_template_directory_uri());
 
@@ -141,6 +141,22 @@ add_action('wp_enqueue_scripts', static function (): void {
     wp_enqueue_style('natiluscamp-main', NC_URI . '/assets/css/main.css', [], NC_VERSION);
     wp_enqueue_script('natiluscamp-main', NC_URI . '/assets/js/main.js', [], NC_VERSION, true);
 });
+
+// The static front page renders the theme's custom magazine layout, not the
+// page's Elementor content. Elementor still loads its frontend assets there
+// (without printing elementorFrontendConfig), which both wastes bandwidth and
+// throws a ReferenceError. Strip them unless the front-content section is on.
+add_action('wp_enqueue_scripts', static function (): void {
+    if (!is_front_page() || get_theme_mod('nc_show_front_content', false)) {
+        return;
+    }
+    foreach (['elementor-frontend', 'elementor-frontend-modules'] as $script) {
+        wp_dequeue_script($script);
+    }
+    foreach (['elementor-frontend', 'swiper', 'e-swiper'] as $style) {
+        wp_dequeue_style($style);
+    }
+}, 100);
 
 add_filter('body_class', static function (array $classes): array {
     if (is_singular(['route', 'spot'])) {
